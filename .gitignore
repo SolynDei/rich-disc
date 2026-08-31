@@ -1,0 +1,16 @@
+Archivos de entorno y configuraciones locales
+.env
+custom_rpc_config.json
+
+Entorno virtual y cache
+.venv/
+pycache/
+*.py[cod]
+local_cache/
+
+Herramientas de soporte y archivos temporales
+upttc.py
+sttfia.py
+richy.py
+update*.txt
+snapshot.txt

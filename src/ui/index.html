@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RICH DISC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="p-3.5 gap-3">
+
+    <div id="toast-container"></div>
+    <input type="file" id="file_uploader" class="hidden" accept="image/*,video/gif" multiple onchange="handleFileSelect(event)">
+    <input type="file" id="translation_uploader" class="hidden" accept=".json" onchange="handleTranslationUpload(event)">
+
+    <!-- Top Bento Header -->
+    <header class="spotlight-card px-4 py-2.5 flex justify-between items-center shrink-0">
+        <div class="flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded-lg bg-[var(--accent)] flex items-center justify-center font-bold text-white text-sm shadow-md">R</div>
+            <div>
+                <h1 class="text-xs font-bold tracking-wide flex items-center gap-1.5">
+                    RICH DISC <span class="text-[9px] px-1.5 py-0.2 rounded bg-white/10 text-gray-400 font-mono font-normal">v2.8</span>
+                </h1>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <!-- GitHub Repository Button -->
+            <a href="https://github.com" target="_blank" onclick="openExternalUrl(event, 'https://github.com')" class="text-xs px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition font-medium flex items-center gap-1.5 text-gray-300 hover:text-white" title="GitHub Repository">
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                </svg>
+                <span>GitHub</span>
+            </a>
+            <!-- Settings Button -->
+            <button onclick="openSettingsModal()" class="text-xs px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition font-medium flex items-center gap-1.5 text-gray-300 hover:text-white">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                <span data-i18n="settings">Settings</span>
+            </button>
+            <!-- Minimize Button -->
+            <button onclick="hideWindow()" class="text-xs px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition font-medium text-gray-300 hover:text-white" data-i18n="minimize">Minimize</button>
+        </div>
+    </header>
+
+    <!-- Main Bento Grid -->
+    <main class="flex-1 grid grid-cols-12 gap-3 min-h-0">
+        
+        <!-- COLUMNA 1: VISTA PREVIA Y CONEXIÓN -->
+        <section class="col-span-3 spotlight-card p-3.5 flex flex-col justify-between overflow-hidden">
+            <div class="space-y-3">
+                <div class="flex justify-between items-center pb-2 border-b border-white/5">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400" data-i18n="live_preview">Live Preview</span>
+                    <span class="flex items-center gap-1.5 text-[10px] text-emerald-400 font-mono">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> SYNC
+                    </span>
+                </div>
+
+                <div class="discord-card w-full shadow-2xl relative text-left">
+                    <div class="text-[10px] font-bold text-[#F2F3F5] mb-2 uppercase tracking-wider text-gray-400" data-i18n="playing_game">Playing a game</div>
+                    
+                    <div class="flex gap-3 items-center">
+                        <div class="relative w-16 h-16 shrink-0 bg-[#2B2D31] rounded-xl flex items-center justify-center overflow-hidden">
+                            <svg id="prev_fallback" class="w-7 h-7 text-[#4E5058]" fill="currentColor" viewBox="0 0 24 24"><path d="M21 13v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-7H2v7a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-7h-1zm-2-6H5a1 1 0 0 0-1 1v6h16V8a1 1 0 0 0-1-1z"></path></svg>
+                            <img id="prev_large_img" src="" class="absolute inset-0 w-full h-full object-cover rounded-xl hidden">
+                            <img id="prev_small_img" src="" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full border-2 border-[#111214] bg-[#2B2D31] object-cover hidden">
+                        </div>
+                        
+                        <div class="flex flex-col overflow-hidden justify-center leading-tight">
+                            <div id="prev_app" class="text-[13px] font-bold text-[#F2F3F5] truncate mb-0.5">Sanctuary</div>
+                            <div id="prev_details" class="text-[11px] text-[#B5BAC1] truncate">Developing</div>
+                            <div id="prev_state" class="text-[11px] text-[#B5BAC1] truncate">...</div>
+                            <div id="prev_time" class="text-[11px] text-[#B5BAC1] truncate hidden">00:00 elapsed</div>
+                        </div>
+                    </div>
+
+                    <div id="prev_buttons" class="mt-3 flex flex-col gap-1.5 hidden">
+                        <div id="prev_b1" class="bg-[#4E5058] text-white text-[11px] py-1 rounded text-center truncate font-medium hidden">Button 1</div>
+                        <div id="prev_b2" class="bg-[#4E5058] text-white text-[11px] py-1 rounded text-center truncate font-medium hidden">Button 2</div>
+                    </div>
+                </div>
+
+                <div class="bento-subcard p-2.5 space-y-1.5 text-[11px]">
+                    <div class="flex justify-between text-gray-400">
+                        <span data-i18n="status_label">Status:</span>
+                        <span id="status_log" class="font-mono text-amber-400 font-semibold" data-i18n="disconnected">DISCONNECTED</span>
+                    </div>
+                    <div class="flex justify-between text-gray-400">
+                        <span data-i18n="rotation_label">Rotation:</span>
+                        <span id="info_rot_status" class="font-mono text-gray-300">Every 10s</span>
+                    </div>
+                    <div class="flex justify-between items-center text-gray-400 pt-1 border-t border-white/5">
+                        <span class="text-[10px]" data-i18n="continuity_label">Continuity:</span>
+                        <button onclick="resetTimeCheckpoint()" class="text-[9px] bg-white/5 hover:bg-white/10 px-1.5 py-0.5 rounded text-gray-300 transition" data-i18n="reset_timer">Reset Timer</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-2 pt-3 border-t border-white/5">
+                <button onclick="startRPC()" class="w-full py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white rounded-lg text-xs font-bold uppercase tracking-wider transition shadow-lg shadow-[var(--accent-glow)]" data-i18n="connect_presence">
+                    Connect Presence
+                </button>
+                <button onclick="stopRPC()" class="w-full py-1.5 bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 rounded-lg text-xs font-medium uppercase transition" data-i18n="disconnect">
+                    Disconnect
+                </button>
+            </div>
+        </section>
+
+        <!-- COLUMNA 2: PARÁMETROS DE ESTADO Y TEXTOS -->
+        <section class="col-span-4 spotlight-card p-3.5 flex flex-col overflow-hidden">
+            <div class="flex justify-between items-center pb-2 border-b border-white/5 mb-3 shrink-0">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400" data-i18n="status_parameters">Status Parameters</span>
+            </div>
+
+            <div class="flex-1 overflow-y-auto pr-1 space-y-3">
+                <div class="bento-subcard p-2.5 space-y-2">
+                    <div>
+                        <label class="block text-[10px] font-semibold text-gray-400 uppercase mb-1" data-i18n="app_name_label">App Name</label>
+                        <input type="text" id="app_name" placeholder="Ej: Sanctuary" oninput="updateUI()">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-semibold text-gray-400 uppercase mb-1" data-i18n="details_label">Details (Line 1)</label>
+                        <input type="text" id="details" placeholder="Ej: Developing" oninput="updateUI()">
+                    </div>
+                </div>
+
+                <div class="bento-subcard p-2.5 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <label class="text-[10px] font-semibold text-gray-400 uppercase" data-i18n="rotating_states">Rotating States</label>
+                        <div class="flex gap-1">
+                            <button onclick="shuffleTags()" class="text-[9px] bg-white/5 hover:bg-white/10 px-1.5 py-0.5 rounded text-gray-300" data-i18n="shuffle">Shuffle</button>
+                            <button onclick="clearAllTags()" class="text-[9px] bg-red-500/10 hover:bg-red-500/20 text-red-400 px-1.5 py-0.5 rounded" data-i18n="clear">Clear</button>
+                        </div>
+                    </div>
+                    <input type="text" id="tag_input" placeholder="Type & Enter (e.g., Focus - AFK)" onkeypress="handleTagInput(event)">
+                    <div id="tags_container" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-1.5 bg-black/20 rounded border border-white/5"></div>
+
+                    <div class="flex justify-between items-center pt-1">
+                        <span class="text-[10px] text-gray-400" data-i18n="interval_label">Interval:</span>
+                        <div class="flex items-center gap-1">
+                            <input type="number" id="rotate_interval" value="10" min="5" class="w-14 text-center py-1 text-[11px]" oninput="saveConfig(); updateInfoLabel();">
+                            <span class="text-[10px] text-gray-500">sec</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bento-subcard p-2.5 space-y-2">
+                    <label class="text-[10px] font-semibold text-gray-400 uppercase block" data-i18n="hover_text_label">Image Hover Tooltips</label>
+                    <div class="space-y-1.5">
+                        <div>
+                            <label class="block text-[9px] text-gray-400 mb-0.5" data-i18n="large_hover">Large Image Text</label>
+                            <input type="text" id="large_text" placeholder="Live / Playing" oninput="updateUI()">
+                        </div>
+                        <div>
+                            <label class="block text-[9px] text-gray-400 mb-0.5" data-i18n="small_hover">Small Image Text</label>
+                            <input type="text" id="small_text" placeholder="Verified / Level 100" oninput="updateUI()">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bento-subcard p-2.5 space-y-2">
+                    <label class="text-[10px] font-semibold text-gray-400 uppercase block" data-i18n="timer_label">Timer / Continuity</label>
+                    <select id="time_mode" onchange="toggleTimeInputs(); updateUI();">
+                        <option value="none" data-i18n="time_none">No timer</option>
+                        <option value="elapsed_session" data-i18n="time_elapsed">Elapsed Time (Persistent)</option>
+                        <option value="fake_hours" data-i18n="time_fake">Fake: Hours Played</option>
+                        <option value="custom_end" data-i18n="time_countdown">Countdown (Minutes Left)</option>
+                    </select>
+                    <div id="time_custom_container" class="hidden">
+                        <label id="time_label" class="block text-[10px] text-gray-400 mb-1" data-i18n="numeric_value">Numeric value</label>
+                        <input type="number" id="custom_timestamp" placeholder="100" oninput="updateUI()">
+                    </div>
+                </div>
+
+                <div class="bento-subcard p-2.5 space-y-2">
+                    <label class="text-[10px] font-semibold text-gray-400 uppercase block" data-i18n="action_buttons">Action Buttons (URLs)</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="space-y-1">
+                            <input type="text" id="b1_label" placeholder="Button 1 Text" oninput="updateUI()">
+                            <input type="text" id="b1_url" placeholder="https://..." oninput="updateUI()">
+                        </div>
+                        <div class="space-y-1">
+                            <input type="text" id="b2_label" placeholder="Button 2 Text" oninput="updateUI()">
+                            <input type="text" id="b2_url" placeholder="https://..." oninput="updateUI()">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COLUMNA 3: MULTIMEDIA, EXPLORADOR CON SCROLL INFINITO, FAVORITOS Y GALERÍA -->
+        <section class="col-span-5 spotlight-card p-3.5 flex flex-col overflow-hidden">
+            <div class="flex justify-between items-center pb-2.5 border-b border-white/5 mb-3 shrink-0">
+                <div class="tab-container" id="media_tabs">
+                    <div class="tab-glider" id="tab_glider"></div>
+                    <button class="tab-btn active" onclick="switchMediaTab('picker')" data-i18n="tab_explore">Explore</button>
+                    <button class="tab-btn" onclick="switchMediaTab('favorites')" data-i18n="tab_favorites">Favorites</button>
+                    <button class="tab-btn" onclick="switchMediaTab('library')" data-i18n="tab_gallery">Gallery</button>
+                    <button class="tab-btn" onclick="switchMediaTab('slots')" data-i18n="tab_sequences">Slots</button>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                    <span class="text-[10px] text-gray-400" data-i18n="rotate_label">Rotate:</span>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="img_rot_switch" checked class="sr-only peer" onchange="updateUI()">
+                        <div class="w-6 h-3.5 bg-gray-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[1px] after:left-[1px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-[var(--accent)]"></div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- TAB 1: EXPLORAR CON SCROLL INFINITO -->
+            <div id="tab_view_picker" class="flex-1 flex flex-col min-h-0">
+                <div class="flex gap-1.5 mb-2.5 shrink-0 items-center">
+                    <div class="relative flex-1 min-w-0">
+                        <input type="text" id="gif_search_input" placeholder="Search (e.g., neko, dance, hug)..." class="pl-8 text-xs w-full" oninput="handleSearchDebounce(event)">
+                        <svg class="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-gray-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                    <select id="quick_engine_select" onchange="switchSearchEngine(this.value)" class="!w-28 shrink-0 text-[11px] font-semibold">
+                        <option value="nekos">Nekos.best</option>
+                        <option value="giphy">Giphy</option>
+                        <option value="pixabay">Pixabay</option>
+                    </select>
+                </div>
+
+                <div id="picker_scroll_container" class="flex-1 overflow-y-auto pr-1">
+                    <div id="masonry_container" class="masonry-column-container">
+                        <div id="masonry_col_0" class="masonry-col"></div>
+                        <div id="masonry_col_1" class="masonry-col"></div>
+                    </div>
+                    <div id="picker_sentinel" class="h-6 w-full flex items-center justify-center py-2">
+                        <span id="picker_loading_spinner" class="text-[10px] text-gray-500 font-mono hidden">Loading more...</span>
+                    </div>
+                    <div id="picker_empty_state" class="text-center py-12 text-xs text-gray-500" data-i18n="search_prompt">
+                        Type in the search bar to find media.
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: FAVORITOS -->
+            <div id="tab_view_favorites" class="flex-1 overflow-y-auto pr-1 hidden">
+                <div id="fav_masonry_container" class="masonry-column-container">
+                    <div id="fav_col_0" class="masonry-col"></div>
+                    <div id="fav_col_1" class="masonry-col"></div>
+                </div>
+                <div id="fav_empty_state" class="hidden text-center py-12 text-xs text-gray-500" data-i18n="no_favorites">
+                    No items in Favorites yet.
+                </div>
+            </div>
+
+            <!-- TAB 3: GALERÍA -->
+            <div id="tab_view_library" class="flex-1 flex flex-col min-h-0 hidden">
+                <div class="flex justify-between items-center mb-2 shrink-0">
+                    <span class="text-[10px] font-semibold text-gray-400 uppercase" data-i18n="gallery_title">Collection & Uploads</span>
+                    <button onclick="document.getElementById('file_uploader').click()" class="text-[10px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white px-2.5 py-1 rounded font-semibold transition" data-i18n="upload_image">
+                        + Upload Local File
+                    </button>
+                </div>
+                <div class="flex-1 overflow-y-auto pr-1">
+                    <div id="lib_masonry_container" class="masonry-column-container">
+                        <div id="lib_col_0" class="masonry-col"></div>
+                        <div id="lib_col_1" class="masonry-col"></div>
+                    </div>
+                    <div id="lib_empty_state" class="hidden text-center py-12 text-xs text-gray-500" data-i18n="empty_gallery">
+                        Your gallery is empty. Click any GIF to add or upload local files.
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: SECUENCIAS -->
+            <div id="tab_view_slots" class="flex-1 overflow-y-auto pr-1 space-y-3 hidden">
+                <div class="bento-subcard p-2.5 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-[10px] font-semibold text-gray-400 uppercase" data-i18n="large_sequence">Large Sequence (+L)</span>
+                        <div class="flex gap-1">
+                            <button onclick="shuffleSlots('large')" class="text-[9px] bg-white/5 hover:bg-white/10 px-1.5 py-0.5 rounded" data-i18n="shuffle">Shuffle</button>
+                            <button onclick="clearSlots('large')" class="text-[9px] bg-red-500/10 hover:bg-red-500/20 text-red-400 px-1.5 py-0.5 rounded" data-i18n="clear">Clear</button>
+                        </div>
+                    </div>
+                    <div id="large_slots" class="grid grid-cols-3 gap-2 min-h-[70px] p-1 bg-black/20 rounded border border-white/5"></div>
+                </div>
+
+                <div class="bento-subcard p-2.5 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-[10px] font-semibold text-gray-400 uppercase" data-i18n="small_sequence">Small Sequence (+S)</span>
+                        <div class="flex gap-1">
+                            <button onclick="shuffleSlots('small')" class="text-[9px] bg-white/5 hover:bg-white/10 px-1.5 py-0.5 rounded" data-i18n="shuffle">Shuffle</button>
+                            <button onclick="clearSlots('small')" class="text-[9px] bg-red-500/10 hover:bg-red-500/20 text-red-400 px-1.5 py-0.5 rounded" data-i18n="clear">Clear</button>
+                        </div>
+                    </div>
+                    <div id="small_slots" class="grid grid-cols-3 gap-2 min-h-[70px] p-1 bg-black/20 rounded border border-white/5"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal de Ajustes -->
+    <div id="settings_modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center hidden">
+        <div class="spotlight-card w-[480px] p-4 space-y-3.5 shadow-2xl border border-white/10">
+            <div class="flex justify-between items-center pb-2 border-b border-white/5">
+                <h3 class="text-xs font-bold uppercase tracking-wider" data-i18n="system_settings">System Settings</h3>
+                <button onclick="closeSettingsModal()" class="text-gray-400 hover:text-white font-bold text-sm">✕</button>
+            </div>
+
+            <div class="space-y-3 text-xs max-h-[72vh] overflow-y-auto pr-1">
+                <!-- Theme & Language -->
+                <div class="bento-subcard p-2.5 space-y-2">
+                    <span class="text-[10px] font-bold text-gray-400 uppercase block" data-i18n="language_section">Theme & Language</span>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[10px] text-gray-400 mb-1" data-i18n="theme_label">Visual Theme</label>
+                            <select id="theme_select" onchange="setAppTheme(this.value)">
+                                <option value="dark">Dark (Default)</option>
+                                <option value="flashbang">Flashbang</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-gray-400 mb-1" data-i18n="select_language">Interface Language</label>
+                            <select id="language_select" onchange="changeLanguage(this.value)">
+                                <option value="en">English (Default)</option>
+                                <option value="es">Español</option>
+                                <option value="custom">Custom (JSON)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-gray-400 mb-1" data-i18n="engine_label">Search Provider</label>
+                        <select id="search_engine_select" onchange="switchSearchEngine(this.value)">
+                            <option value="nekos">Nekos.best (Default - Free API)</option>
+                            <option value="giphy">Giphy</option>
+                            <option value="pixabay">Pixabay</option>
+                        </select>
+                    </div>
+                    <div class="pt-1">
+                        <button onclick="document.getElementById('translation_uploader').click()" class="w-full py-1 bg-white/5 hover:bg-white/10 border border-white/10 rounded text-[11px] font-medium text-gray-300 transition" data-i18n="upload_translation">
+                            Upload Custom Translation (.json)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Discord Config -->
+                <div class="bento-subcard p-2.5 space-y-2">
+                    <span class="text-[10px] font-bold text-gray-400 uppercase block">Discord Developers</span>
+                    <div>
+                        <label class="block text-[10px] text-gray-400 mb-1" data-i18n="client_id_label">Application ID (Client ID)</label>
+                        <input type="text" id="client_id" oninput="updateUI()">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-gray-400 mb-1" data-i18n="bot_token_label">Bot Token (Optional - Rename)</label>
+                        <input type="password" id="bot_token" oninput="updateUI()">
+                    </div>
+                    <div class="flex gap-2 pt-1">
+                        <button onclick="verifyDiscordName()" class="flex-1 py-1 bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 rounded text-[11px] font-medium transition" data-i18n="sync_name">Sync</button>
+                        <button onclick="updateDiscordName()" class="flex-1 py-1 bg-white/10 hover:bg-white/20 text-white rounded text-[11px] font-medium transition" data-i18n="rename_app">Rename</button>
+                    </div>
+                </div>
+
+                <!-- Media APIs -->
+                <div class="bento-subcard p-2.5 space-y-2">
+                    <span class="text-[10px] font-bold text-gray-400 uppercase block" data-i18n="media_apis">Media APIs & Hosting</span>
+                    <div>
+                        <label class="block text-[10px] text-gray-400 mb-1">Giphy API Key</label>
+                        <input type="password" id="giphy_api_key" placeholder="Giphy Developers Key" oninput="updateUI()">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-gray-400 mb-1">Pixabay API Key</label>
+                        <input type="password" id="pixabay_api_key" placeholder="Pixabay Key" oninput="updateUI()">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-gray-400 mb-1" data-i18n="imgur_label">Imgur Client ID (Optional)</label>
+                        <input type="password" id="imgur_client_id" placeholder="Fallback active if empty" oninput="updateUI()">
+                    </div>
+                </div>
+
+                <!-- Visual Options -->
+                <div class="bento-subcard p-2.5 space-y-2">
+                    <span class="text-[10px] font-bold text-gray-400 uppercase block" data-i18n="performance_visuals">Performance & Visual Effects</span>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-400 text-[11px]" data-i18n="spotlight_effect">Spotlight Effect:</span>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="enable_spotlight" checked class="sr-only peer" onchange="applyVisualPreferences(); triggerSave();">
+                            <div class="w-6 h-3.5 bg-gray-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[1px] after:left-[1px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-[var(--accent)]"></div>
+                        </label>
+                    </div>
+                    <div class="flex justify-between items-center pt-1 border-t border-white/5">
+                        <span class="text-gray-400 text-[11px]" data-i18n="animations_blur">Animations & Backdrop Blur:</span>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="enable_animations" checked class="sr-only peer" onchange="applyVisualPreferences(); triggerSave();">
+                            <div class="w-6 h-3.5 bg-gray-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[1px] after:left-[1px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-[var(--accent)]"></div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- System Behavior -->
+                <div class="bento-subcard p-2.5 space-y-2">
+                    <span class="text-[10px] font-bold text-gray-400 uppercase block" data-i18n="system_storage">System & Storage</span>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-400 text-[11px]" data-i18n="startup_windows">Start with Windows:</span>
+                        <button onclick="toggleStartup()" id="btn_startup" class="text-[11px] px-2.5 py-0.5 rounded bg-white/10 border border-white/10">OFF</button>
+                    </div>
+                    <div class="flex justify-between items-center pt-1 border-t border-white/5">
+                        <span class="text-gray-400 text-[11px]" data-i18n="local_cache">Local Cache:</span>
+                        <button onclick="clearAppCache()" class="text-[11px] px-2.5 py-0.5 bg-red-500/10 hover:bg-red-500/20 text-red-400 rounded" data-i18n="clear_cache_btn">Clear</button>
+                    </div>
+                </div>
+
+                <!-- Info & Credits Section -->
+                <div class="bento-subcard p-2.5 space-y-1.5 text-center text-gray-400 text-[11px]">
+                    <div class="font-bold text-gray-300">RICH DISC - Discord RPC Customizer</div>
+                    <div>Version 2.8 • Open Source Project</div>
+                    <div class="pt-1">
+                        <a href="https://github.com" target="_blank" onclick="openExternalUrl(event, 'https://github.com')" class="inline-flex items-center gap-1 text-[var(--accent)] hover:underline font-semibold">
+                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                            <span>github.com/repository</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end pt-2 border-t border-white/5">
+                <button onclick="closeSettingsModal()" class="py-1 px-4 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white rounded text-xs font-semibold" data-i18n="save_close">Save & Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
