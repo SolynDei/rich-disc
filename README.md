@@ -15,7 +15,7 @@
   - **Enlaces clicables:** agrega URLs al pulsar Detalles, Estado, Imagen Grande e Imagen Pequeña.
   - **Barra de progreso y Grupo (`Party`):** barra estilo reproductor (`start + end`) y contador `(actual / máximo)`.
 - **Detección automática de Discord y auto-reconexión:** detecta en tiempo real si `Discord.exe`, `DiscordPTB`, `DiscordCanary` o `Vesktop` están abiertos, con reconexión automática y guardia de instancia única.
-- **GIFs en 1 clic sin bloqueos:** tarjetas limpias con botones directos (**`Grande`**, **`Pequeña`**, **`+`**, **`★`**), miniaturas ligeras en Giphy (incluye Tendencias), Nekos.best con categorías rápidas, OtakuGIFs y Pixabay.
+- **GIFs en 1 clic sin bloqueos:** tarjetas limpias con botones directos (**`Grande`**, **`Pequeña`**, **`+`**, **`★`**), miniaturas ligeras en Giphy (incluye Tendencias), Nekos.best con categorías rápidas y Pixabay.
 - **Subida local permanente:** selector nativo (sin bloqueos), **Drag & Drop** y **pegar con `Ctrl+V`**, compatible con **Catbox Permanente**, **Mi Supabase Storage**, **Discord Webhook CDN**, **ImgBB** e **Imgur**.
 - **Presets rápidos y actualización en vivo:** guarda perfiles completos y cambia al instante sin desconectar.
 

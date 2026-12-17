@@ -41,6 +41,7 @@ const TRANSLATIONS = {
         tab_explore: "Explorar",
         tab_gallery: "Mi Galería",
         tab_favorites: "Favoritos",
+        tab_sequences: "Activos",
         upload_image: "+ Subir Archivo",
         search_prompt: "Busca arriba o elige una categoría para ver GIFs listos en 1 clic.",
         empty_gallery: "Tu galería está vacía. Sube archivos locales, pega con Ctrl+V o guarda GIFs desde Explorar.",
@@ -105,6 +106,7 @@ const TRANSLATIONS = {
         tab_explore: "Explore",
         tab_gallery: "My Gallery",
         tab_favorites: "Favorites",
+        tab_sequences: "Active",
         upload_image: "+ Upload File",
         search_prompt: "Search above or pick a category for 1-click GIFs.",
         empty_gallery: "Your gallery is empty. Upload files, paste with Ctrl+V, or pick GIFs from Explore.",
@@ -158,6 +160,7 @@ let currentSearchQuery = "";
 let searchOffset = 0;
 let isSearchLoading = false;
 let hasMoreSearchResults = true;
+let searchSeq = 0;
 let draggedSlotIndex = null;
 let draggedSlotType = null;
 let lastRpcConnected = false;
@@ -265,7 +268,7 @@ function switchSearchEngine(engine) {
     if (s2) s2.value = engine;
 
     const input = document.getElementById("gif_search_input");
-    if (engine === "nekos" || engine === "otakugifs") {
+    if (engine === "nekos") {
         input.placeholder = "Categoría anime (neko, dance, hug, wave, wink)...";
     } else if (engine === "giphy") {
         input.placeholder = "Buscar GIFs en Giphy (o deja vacío para Tendencias)...";
@@ -273,6 +276,7 @@ function switchSearchEngine(engine) {
         input.placeholder = "Buscar arte o fondos en Pixabay...";
     }
 
+    renderCategoryChips([]);
     triggerSave();
     executeSearch(input.value.trim(), true);
 }
@@ -311,6 +315,7 @@ function renderCategoryChips(categories) {
 function executeSearch(query, isNewSearch = false) {
     if (!window.pywebview?.api) return;
     if (isSearchLoading && !isNewSearch) return;
+    const reqId = ++searchSeq;
     if (isNewSearch) {
         currentSearchQuery = query;
         searchOffset = 0;
@@ -322,9 +327,11 @@ function executeSearch(query, isNewSearch = false) {
 
     isSearchLoading = true;
     const emptyEl = document.getElementById("picker_empty_state");
-    emptyEl.classList.add("hidden");
+    emptyEl.classList.remove("hidden");
+    emptyEl.textContent = "Cargando GIFs...";
 
     window.pywebview.api.search_media(query, searchOffset, currentSearchEngine).then((res) => {
+        if (reqId !== searchSeq) return; // Discard stale response after engine/query switch
         isSearchLoading = false;
         renderCategoryChips(res?.categories || []);
         if (!res || !res.ok || !res.data || res.data.length === 0) {
@@ -335,11 +342,13 @@ function executeSearch(query, isNewSearch = false) {
             }
             return;
         }
+        emptyEl.classList.add("hidden");
         hasMoreSearchResults = res.has_more !== false;
         searchOffset += res.data.length;
         appendMediaCards(document.getElementById("picker_grid"), res.data, { isExplore: true });
         document.getElementById("picker_load_more_wrap").classList.toggle("hidden", !hasMoreSearchResults);
     }).catch(() => {
+        if (reqId !== searchSeq) return;
         isSearchLoading = false;
     });
 }
@@ -365,7 +374,12 @@ function createMediaCard(item, opts = {}) {
     img.loading = "lazy";
     img.alt = "";
     img.onerror = () => {
-        if (img.src !== url) img.src = url;
+        if (img.dataset.triedFull !== "1" && img.src !== url) {
+            img.dataset.triedFull = "1";
+            img.src = url;
+        } else if (opts.isExplore) {
+            card.remove();
+        }
     };
     thumb.appendChild(img);
 
@@ -1194,7 +1208,7 @@ window.addEventListener("pywebviewready", () => {
         });
 
         setAppTheme(data.theme || "dark");
-        currentSearchEngine = data.search_engine || "giphy";
+        currentSearchEngine = data.search_engine === "otakugifs" ? "nekos" : (data.search_engine || "giphy");
         document.getElementById("search_engine_select").value = currentSearchEngine;
         document.getElementById("quick_engine_select").value = currentSearchEngine;
 

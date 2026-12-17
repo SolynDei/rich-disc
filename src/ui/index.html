@@ -303,7 +303,7 @@
                     <button type="button" class="tab-btn active" onclick="switchMediaTab('picker')" data-i18n="tab_explore">Explorar</button>
                     <button type="button" class="tab-btn" onclick="switchMediaTab('library')" data-i18n="tab_gallery">Mi Galería</button>
                     <button type="button" class="tab-btn" onclick="switchMediaTab('favorites')" data-i18n="tab_favorites">Favoritos</button>
-                    <button type="button" class="tab-btn" onclick="switchMediaTab('slots')" data-i18n="tab_sequences">Activos (<span id="slots_count_badge">0</span>)</button>
+                    <button type="button" class="tab-btn" onclick="switchMediaTab('slots')"><span data-i18n="tab_sequences">Activos</span> (<span id="slots_count_badge">0</span>)</button>
                 </div>
 
                 <label class="switch" title="Rotar imágenes automáticamente">
@@ -330,7 +330,6 @@
                     <select id="quick_engine_select" onchange="switchSearchEngine(this.value)" style="width:142px; flex-shrink:0;">
                         <option value="giphy">Giphy (GIFs)</option>
                         <option value="nekos">Nekos.best</option>
-                        <option value="otakugifs">OtakuGIFs</option>
                         <option value="pixabay">Pixabay</option>
                     </select>
                 </div>
@@ -432,7 +431,6 @@
                             <select id="search_engine_select" onchange="switchSearchEngine(this.value)">
                                 <option value="giphy">Giphy (GIFs)</option>
                                 <option value="nekos">Nekos.best</option>
-                                <option value="otakugifs">OtakuGIFs</option>
                                 <option value="pixabay">Pixabay</option>
                             </select>
                         </div>

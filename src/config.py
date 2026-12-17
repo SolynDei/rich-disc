@@ -4,9 +4,20 @@ from dotenv import load_dotenv
 
 
 def get_app_dir() -> str:
-    """Writable directory where config, .env, and local_cache live (next to .exe or main.py)."""
+    """Writable directory where config, .env, and local_cache live.
+    If RichDisc.exe runs from inside a build 'dist/' folder next to an existing
+    custom_rpc_config.json in the parent project folder, reuse the parent folder
+    automatically so user settings, tokens, and gallery stay unified.
+    """
     if getattr(sys, "frozen", False):
-        return os.path.dirname(os.path.abspath(sys.executable))
+        exe_dir = os.path.dirname(os.path.abspath(sys.executable))
+        parent_dir = os.path.dirname(exe_dir)
+        if (
+            os.path.basename(exe_dir).lower() == "dist"
+            and os.path.exists(os.path.join(parent_dir, "custom_rpc_config.json"))
+        ):
+            return parent_dir
+        return exe_dir
     return os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 

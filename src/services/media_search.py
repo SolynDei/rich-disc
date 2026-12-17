@@ -10,11 +10,6 @@ NEKOS_CATEGORIES = [
     "husbando", "cuddle", "poke", "nom", "shrug", "thumbsup",
 ]
 
-OTAKU_REACTIONS = [
-    "wave", "hug", "pat", "wink", "smile", "dance", "blush",
-    "happy", "sleep", "cry", "smug", "kiss", "cuddle", "thumbsup",
-]
-
 
 def _pick_giphy_item(item: dict) -> dict | None:
     images = item.get("images", {})
@@ -60,7 +55,7 @@ def search_media_service(
     if engine == "giphy":
         key = (custom_giphy_key or "").strip() or GIPHY_API_KEY
         if not key:
-            return {"ok": False, "msg": "Configura una API Key de Giphy en Ajustes o cambia a Nekos.best / OtakuGIFs.", "has_more": False}
+            return {"ok": False, "msg": "Configura una API Key de Giphy en Ajustes o cambia a Nekos.best.", "has_more": False, "categories": []}
         try:
             limit = 20
             endpoint = "search" if query else "trending"
@@ -107,28 +102,7 @@ def search_media_service(
         except Exception as exc:
             return {"ok": False, "msg": f"Error de conexión con Nekos.best: {exc.__class__.__name__}", "has_more": False}
 
-    # 3. OtakuGIFs (Zero-key fast anime reaction GIFs)
-    if engine == "otakugifs":
-        try:
-            clean_q = query.lower() if query else "wave"
-            reaction = clean_q if clean_q in OTAKU_REACTIONS else "wave"
-            items = []
-            seen = set()
-            # Fetch a crisp batch of 10 unique reaction GIFs concurrently or fast loop
-            for _ in range(10):
-                r = requests.get(f"https://api.otakugifs.xyz/gif?reaction={reaction}", headers=HEADERS, timeout=5)
-                if r.status_code == 200:
-                    u = r.json().get("url")
-                    if u and u not in seen:
-                        seen.add(u)
-                        items.append({"url": u, "preview": u, "still": u, "title": reaction})
-            if items:
-                return {"ok": True, "data": items, "has_more": True, "categories": OTAKU_REACTIONS}
-            return {"ok": False, "msg": "OtakuGIFs no devolvió resultados.", "has_more": False}
-        except Exception as exc:
-            return {"ok": False, "msg": f"Error de conexión con OtakuGIFs: {exc.__class__.__name__}", "has_more": False}
-
-    # 4. Pixabay (Static high-res art/wallpapers)
+    # 3. Pixabay (Static high-res art/wallpapers)
     if engine == "pixabay":
         key = (custom_pixabay_key or "").strip() or PIXABAY_API_KEY
         if not key:
