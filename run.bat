@@ -1,21 +1,24 @@
 @echo off
-title RICH DISC Launcher
-echo ===================================
-echo     Iniciando RICH DISC...
-echo ===================================
+title RICH DISC v3.0 Launcher
+cd /d "%~dp0"
 
-:: Verificar si Python esta instalado
-python --version >nul 2>&1
-if %errorlevel% neq 0 (
-echo Error: Python no esta instalado o no se encuentra en el PATH.
-pause
-exit /b
+if exist "dist\RichDisc.exe" (
+    start "" "dist\RichDisc.exe"
+    exit /b 0
 )
 
-:: Instalar dependencias si faltan
-echo Verificando dependencias...
-pip install -r requirements.txt --quiet
+if exist ".venv\Scripts\pythonw.exe" (
+    start "" ".venv\Scripts\pythonw.exe" main.py
+    exit /b 0
+)
 
-:: Ejecutar la aplicacion
+python --version >nul 2>&1
+if %errorlevel% neq 0 (
+    echo Error: Python no esta instalado y no existe dist\RichDisc.exe.
+    pause
+    exit /b 1
+)
+
+pip install -r requirements.txt --quiet
 start "" pythonw main.py
-exit
+exit /b 0

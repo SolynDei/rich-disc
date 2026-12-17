@@ -1,70 +1,42 @@
-# RICH DISC
+# RICH DISC v3.0
 
-> A modern, lightweight, and customizable Discord Rich Presence manager with live preview, media exploration, rotating states, and custom themes.
+> Administrador moderno, ligero y personalizable de **Discord Rich Presence** para Windows: vista previa en vivo, buscador rápido de GIFs, subida permanente de archivos locales, presets, detección automática de Discord y soporte completo para las funciones modernas de Rich Presence.
 
-**Platform:** Windows only (for now)
-
----
-
-## Features
-
-- **Live Preview** — 1:1 real-time preview of your Discord Rich Presence profile card.
-- **Media Engines** — Built-in media exploration powered by [Nekos.best](https://nekos.best/), Giphy, and Pixabay.
-- **Rotational States** — Automatically rotate custom state tags with configurable intervals.
-- **Visual Themes** — Includes a modern AMOLED Dark SaaS theme and a minimal Flashbang light theme.
-- **Infinite Scrolling** — Balanced asynchronous masonry grid layout for media exploration.
-- **Time Continuity** — Persistent timers that continue correctly across application and system restarts.
-- **Multi-language** — English and Spanish included, with support for custom JSON translation uploads.
+**Creado por:** [SolynDei (Saphyniel)](https://solyndei.github.io/) · **Lampyris Games**  
+**Repositorio:** [github.com/SolynDei/rich-disc](https://github.com/SolynDei/rich-disc)
 
 ---
 
-## Requirements
+## Novedades de la v3.0
 
-### Windows Only
-
-RICH DISC currently supports **Windows only**.
-
-> Linux and macOS are **not supported at this time**. The application may receive cross-platform support in a future release.
-
-### Python
-
-Make sure you have Python installed and available from your command line.
+- **Rich Presence moderno:**
+  - **Tipo de actividad (`ActivityType`):** *Playing*, *Listening*, *Watching* y *Competing*.
+  - **Texto en lista de amigos (`StatusDisplayType`):** elige mostrar el nombre de la app, tus Detalles o tu Estado rotatorio.
+  - **Enlaces clicables:** agrega URLs al pulsar Detalles, Estado, Imagen Grande e Imagen Pequeña.
+  - **Barra de progreso y Grupo (`Party`):** barra estilo reproductor (`start + end`) y contador `(actual / máximo)`.
+- **Detección automática de Discord y auto-reconexión:** detecta en tiempo real si `Discord.exe`, `DiscordPTB`, `DiscordCanary` o `Vesktop` están abiertos, con reconexión automática y guardia de instancia única.
+- **GIFs en 1 clic sin bloqueos:** tarjetas limpias con botones directos (**`Grande`**, **`Pequeña`**, **`+`**, **`★`**), miniaturas ligeras en Giphy (incluye Tendencias), Nekos.best con categorías rápidas, OtakuGIFs y Pixabay.
+- **Subida local permanente:** selector nativo (sin bloqueos), **Drag & Drop** y **pegar con `Ctrl+V`**, compatible con **Catbox Permanente**, **Mi Supabase Storage**, **Discord Webhook CDN**, **ImgBB** e **Imgur**.
+- **Presets rápidos y actualización en vivo:** guarda perfiles completos y cambia al instante sin desconectar.
 
 ---
 
-## Installation & Setup
+## Uso rápido
 
-### 1. Clone the repository
+### Opción A: Ejecutable portátil (`.exe`)
+1. Ejecuta `build_exe.bat` (o abre `dist\RichDisc.exe` si ya está compilado).
 
+### Opción B: Desde Python
 ```bash
-git clone https://github.com/tachyondeuwi-lgtm/rich-disc.git
+git clone https://github.com/SolynDei/rich-disc.git
 cd rich-disc
-```
-
-### 2. Install dependencies
-
-```bash
 pip install -r requirements.txt
-```
-
-### 3. Run the application
-
-```bash
 python main.py
 ```
 
 ---
 
-## Project Status
+## Créditos y Licencia
 
-RICH DISC is currently under active development.
-
-The project is focused on providing a simple and powerful way to create, preview, and manage Discord Rich Presence configurations without unnecessary complexity.
-
-Additional features, improvements, and platform support may be added in future releases.
-
----
-
-## License
-
-This project is open source and licensed under the **MIT License**.
+Desarrollado por **SolynDei (Saphyniel)** bajo **Lampyris Games**.  
+Distribuido bajo licencia **MIT**.

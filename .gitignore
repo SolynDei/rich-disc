@@ -1,16 +1,23 @@
-Archivos de entorno y configuraciones locales
+# Entorno y configuraciones locales (nunca subir tokens/keys)
 .env
 custom_rpc_config.json
 
-Entorno virtual y cache
+# Entorno virtual, compilación y caché
 .venv/
+__pycache__/
 pycache/
 *.py[cod]
 local_cache/
+build/
+dist/
+*.spec
+*.exe
 
-Herramientas de soporte y archivos temporales
+# Temporales locales
 upttc.py
 sttfia.py
 richy.py
 update*.txt
 snapshot.txt
+Code.txt
+project_snapshot.txt

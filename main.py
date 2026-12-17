@@ -1,71 +1,93 @@
-import sys
 import os
 import signal
+import sys
 import threading
 import webview
+
 from src.api import BackendAPI
+from src.config import APP_NAME, ICON_ICO_PATH, get_resource_path
+from src.core.discord_detect import SingleInstanceGuard
+
+_instance_guard = None
+
 
 def clean_exit():
-    """Libera recursos y fuerza la terminacion para devolver el prompt inmediatamente."""
+    """Libera recursos, detiene RPC/Tray y cierra procesos limpiamente."""
     try:
-        if 'api' in globals():
+        if "api" in globals():
             api.rpc.stop()
             api.tray.stop_tray()
     except Exception:
         pass
-    # Matar el proceso a nivel de sistema operativo para liberar la terminal
+    try:
+        if _instance_guard:
+            _instance_guard.release()
+    except Exception:
+        pass
     os._exit(0)
 
-# Interceptor nativo de Windows para Ctrl+C y eventos de consola
-if sys.platform == 'win32':
-    try:
-        import win32api
-        def win_handler(event):
-            clean_exit()
-            return True
-        win32api.SetConsoleCtrlHandler(win_handler, True)
-    except ImportError:
-        # Fallback usando ctypes nativo de Windows (sin librerias externas)
-        import ctypes
-        from ctypes import wintypes
-        
-        HandlerRoutine = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.DWORD)
-        
-        def win_ctrl_handler(dwCtrlType):
-            clean_exit()
-            return True
-            
-        _handler = HandlerRoutine(win_ctrl_handler)
-        ctypes.windll.kernel32.SetConsoleCtrlHandler(_handler, True)
 
-# Interceptor estandar para terminales POSIX / Git Bash
-signal.signal(signal.SIGINT, lambda s, f: clean_exit())
-if hasattr(signal, "SIGBREAK"):
-    signal.signal(signal.SIGBREAK, lambda s, f: clean_exit())
+def _install_signal_handlers():
+    if sys.platform == "win32":
+        try:
+            import win32api
 
-if __name__ == '__main__':
+            def win_handler(_event):
+                clean_exit()
+                return True
+
+            win32api.SetConsoleCtrlHandler(win_handler, True)
+        except Exception:
+            try:
+                import ctypes
+                from ctypes import wintypes
+
+                HandlerRoutine = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.DWORD)
+
+                def win_ctrl_handler(_ctrl_type):
+                    clean_exit()
+                    return True
+
+                _install_signal_handlers._handler = HandlerRoutine(win_ctrl_handler)
+                ctypes.windll.kernel32.SetConsoleCtrlHandler(_install_signal_handlers._handler, True)
+            except Exception:
+                pass
+
+    signal.signal(signal.SIGINT, lambda s, f: clean_exit())
+    if hasattr(signal, "SIGBREAK"):
+        signal.signal(signal.SIGBREAK, lambda s, f: clean_exit())
+
+
+if __name__ == "__main__":
+    _instance_guard = SingleInstanceGuard()
+    if _instance_guard.already_running:
+        _instance_guard.focus_existing_window(APP_NAME)
+        sys.exit(0)
+
+    _install_signal_handlers()
     is_startup_launch = "--startup" in sys.argv
     api = BackendAPI()
-    
-    html_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "src", "ui", "index.html"))
-    
+
+    html_path = get_resource_path("src", "ui", "index.html")
     window = webview.create_window(
-        'RICH DISC', 
+        APP_NAME,
         url=html_path,
         js_api=api,
-        width=1240, 
-        height=780,
+        width=1280,
+        height=820,
+        min_size=(980, 660),
         resizable=True,
-        background_color='#0c0d12',
-        hidden=is_startup_launch 
+        background_color="#08090d",
+        hidden=is_startup_launch,
     )
-    
+
+    api.bind_window(window)
     api.set_window_handlers(
         hide_fn=window.hide,
         show_fn=window.show,
-        destroy_fn=window.destroy
+        destroy_fn=window.destroy,
     )
-    
+
     def on_closing():
         api.hide_to_tray()
         return False
@@ -73,9 +95,13 @@ if __name__ == '__main__':
     window.events.closing += on_closing
 
     if is_startup_launch:
-        threading.Timer(0.5, api.hide_to_tray).start()
+        threading.Timer(0.4, api.hide_to_tray).start()
+
+    # Auto-connect Rich Presence if enabled in settings
+    threading.Timer(0.8, api.maybe_auto_connect).start()
 
     try:
-        webview.start()
+        icon_arg = ICON_ICO_PATH if os.path.exists(ICON_ICO_PATH) else None
+        webview.start(icon=icon_arg)
     finally:
         clean_exit()

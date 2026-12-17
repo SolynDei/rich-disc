@@ -1,176 +1,179 @@
 const TRANSLATIONS = {
-    en: {
-        settings: "Settings",
-        minimize: "Minimize",
-        live_preview: "Live Preview",
-        playing_game: "Playing a game",
-        status_label: "Status:",
-        disconnected: "DISCONNECTED",
-        connected: "CONNECTED",
-        rotation_label: "Rotation:",
-        continuity_label: "Continuity:",
-        reset_timer: "Reset Timer",
-        connect_presence: "Connect Presence",
-        disconnect: "Disconnect",
-        status_parameters: "Status Parameters",
-        app_name_label: "App Name",
-        details_label: "Details (Line 1)",
-        rotating_states: "Rotating States",
-        shuffle: "Shuffle",
-        clear: "Clear",
-        interval_label: "Interval:",
-        hover_text_label: "Image Hover Tooltips",
-        large_hover: "Large Image Text",
-        small_hover: "Small Image Text",
-        timer_label: "Timer / Continuity",
-        time_none: "No timer",
-        time_elapsed: "Elapsed Time (Persistent)",
-        time_fake: "Fake: Hours Played",
-        time_countdown: "Countdown (Minutes Left)",
-        numeric_value: "Numeric value",
-        action_buttons: "Action Buttons (URLs)",
-        tab_explore: "Explore",
-        tab_favorites: "Favorites",
-        tab_gallery: "Gallery",
-        tab_sequences: "Slots",
-        rotate_label: "Rotate:",
-        search_prompt: "Type in the search bar to find media.",
-        no_favorites: "No items in Favorites yet.",
-        gallery_title: "Collection & Uploads",
-        upload_image: "+ Upload Local File",
-        empty_gallery: "Your gallery is empty. Click any GIF to add or upload local files.",
-        large_sequence: "Large Sequence (+L)",
-        small_sequence: "Small Sequence (+S)",
-        system_settings: "System Settings",
-        language_section: "Theme & Language",
-        theme_label: "Visual Theme",
-        engine_label: "Search Provider",
-        select_language: "Interface Language",
-        upload_translation: "Upload Custom Translation (.json)",
-        client_id_label: "Application ID (Client ID)",
-        bot_token_label: "Bot Token (Optional - Rename)",
-        sync_name: "Sync",
-        rename_app: "Rename",
-        media_apis: "Media APIs & Hosting",
-        imgur_label: "Imgur Client ID (Optional)",
-        performance_visuals: "Performance & Visual Effects",
-        spotlight_effect: "Spotlight Effect:",
-        animations_blur: "Animations & Backdrop Blur:",
-        system_storage: "System & Storage",
-        startup_windows: "Start with Windows:",
-        local_cache: "Local Cache:",
-        clear_cache_btn: "Clear",
-        save_close: "Save & Close",
-        fav_btn: "Fav",
-        add_large: "+ Large",
-        add_small: "+ Small",
-        remove: "Remove"
-    },
     es: {
         settings: "Ajustes",
-        minimize: "Minimizar",
-        live_preview: "Vista Previa",
-        playing_game: "Jugando a un juego",
-        status_label: "Estado:",
-        disconnected: "DESCONECTADO",
-        connected: "CONECTADO",
-        rotation_label: "Rotación:",
-        continuity_label: "Continuidad:",
-        reset_timer: "Reiniciar Reloj",
-        connect_presence: "Conectar Estado",
+        minimize: "Bandeja",
+        live_preview: "Vista Previa Discord",
+        friend_list_label: "En lista de amigos:",
+        presets_title: "Presets Rápidos",
+        auto_reconnect_label: "Auto-reconectar Discord",
+        continuity_label: "Reloj persistente",
+        reset_timer: "Reiniciar reloj",
+        connect_presence: "Conectar / Aplicar Presencia",
+        apply_live: "Actualizar en vivo",
         disconnect: "Desconectar",
-        status_parameters: "Parámetros de Estado",
-        app_name_label: "Nombre Aplicación",
+        status_parameters: "Configuración de Estado",
+        activity_type_label: "Tipo de Actividad",
+        status_display_label: "Texto en Lista Amigos",
+        app_name_label: "Nombre en Preview",
+        activity_name_label: "Nombre Dinámico (RPC)",
         details_label: "Detalles (Línea 1)",
-        rotating_states: "Estados Rotatorios",
+        details_url_label: "Enlace al pulsar Detalles (Opcional)",
+        rotating_states: "Estados Rotatorios (Línea 2)",
         shuffle: "Mezclar",
-        clear: "Limpiar",
-        interval_label: "Intervalo de cambio:",
-        hover_text_label: "Hover Text de Imágenes (Tooltip)",
-        large_hover: "Texto sobre Imagen Grande",
-        small_hover: "Texto sobre Imagen Pequeña",
-        timer_label: "Temporizador / Continuidad",
-        time_none: "Sin tiempo",
-        time_elapsed: "Tiempo Transcurrido (Guarda continuidad)",
-        time_fake: "Ficticio: Horas Jugadas",
-        time_countdown: "Cuenta Regresiva (Minutos Restantes)",
-        numeric_value: "Valor numérico",
-        action_buttons: "Botones Interactivos (Enlaces)",
+        clear: "Vaciar",
+        state_url_label: "Enlace en Estado (Opcional)",
+        interval_label: "Intervalo (seg)",
+        hover_text_label: "Textos y Enlaces de Imágenes",
+        large_hover: "Texto Imagen Grande",
+        large_url_label: "URL Imagen Grande",
+        small_hover: "Texto Imagen Pequeña",
+        small_url_label: "URL Imagen Pequeña",
+        timer_label: "Temporizador / Barra",
+        time_none: "Sin reloj",
+        time_elapsed: "Tiempo transcurrido",
+        time_progress: "Barra de progreso (min)",
+        time_fake: "Ficticio (horas jugadas)",
+        time_countdown: "Cuenta regresiva (min)",
+        numeric_value: "Valor",
+        party_cur_label: "Grupo Actual (Opcional)",
+        party_max_label: "Grupo Máximo",
+        action_buttons: "Botones del Perfil (Máx. 2)",
         tab_explore: "Explorar",
+        tab_gallery: "Mi Galería",
         tab_favorites: "Favoritos",
-        tab_gallery: "Galería",
-        tab_sequences: "Secuencias",
-        rotate_label: "Rotar:",
-        search_prompt: "Escribe en el buscador para encontrar contenido.",
-        no_favorites: "No tienes ningún archivo guardado en Favoritos.",
-        gallery_title: "Colección & Subidas",
-        upload_image: "+ Subir Imagen Local",
-        empty_gallery: "Tu galería está vacía. Haz clic en cualquier GIF para agregarlo o sube archivos.",
-        large_sequence: "Secuencia: Grande (+G)",
-        small_sequence: "Secuencia: Pequeña (+P)",
+        upload_image: "+ Subir Archivo",
+        search_prompt: "Busca arriba o elige una categoría para ver GIFs listos en 1 clic.",
+        empty_gallery: "Tu galería está vacía. Sube archivos locales, pega con Ctrl+V o guarda GIFs desde Explorar.",
+        no_favorites: "Aún no tienes favoritos marcados con ★.",
+        large_sequence: "Imagen Grande (Rotación)",
+        small_sequence: "Imagen Pequeña (Insignia)",
         system_settings: "Ajustes del Sistema",
-        language_section: "Tema e Idioma",
+        language_section: "Apariencia, Idioma y Búsqueda",
         theme_label: "Tema Visual",
-        engine_label: "Proveedor de Búsqueda",
-        select_language: "Idioma de la Interfaz",
-        upload_translation: "Cargar Traducción Personalizada (.json)",
+        select_language: "Idioma",
+        engine_label: "Buscador por defecto",
+        upload_translation: "Cargar idioma (.json)",
         client_id_label: "Application ID (Client ID)",
-        bot_token_label: "Bot Token (Opcional - Renombrar)",
-        sync_name: "Sincronizar",
-        rename_app: "Renombrar",
-        media_apis: "APIs Multimedia y Hostings",
-        imgur_label: "Imgur Client ID (Opcional)",
-        performance_visuals: "Rendimiento y Efectos Visuales",
-        spotlight_effect: "Efecto Spotlight (Resplandor):",
-        animations_blur: "Animaciones y Desenfoque:",
-        system_storage: "Sistema y Almacenamiento",
-        startup_windows: "Iniciar con Windows:",
-        local_cache: "Caché Local:",
-        clear_cache_btn: "Vaciar",
-        save_close: "Guardar y Cerrar",
-        fav_btn: "Fav",
-        add_large: "+ Grande",
-        add_small: "+ Pequeña",
-        remove: "Quitar"
+        bot_token_label: "Bot Token (Opcional - Renombrar App)",
+        sync_name: "Sincronizar nombre",
+        rename_app: "Renombrar en Discord",
+        media_apis: "Hosting Permanente y APIs",
+        system_storage: "Sistema y Caché",
+        startup_windows: "Iniciar con Windows",
+        clear_cache_btn: "Vaciar caché",
+        save_close: "Guardar y Cerrar"
+    },
+    en: {
+        settings: "Settings",
+        minimize: "Tray",
+        live_preview: "Discord Live Preview",
+        friend_list_label: "Friend list line:",
+        presets_title: "Quick Presets",
+        auto_reconnect_label: "Auto-reconnect Discord",
+        continuity_label: "Persistent clock",
+        reset_timer: "Reset timer",
+        connect_presence: "Connect / Apply Presence",
+        apply_live: "Update Live",
+        disconnect: "Disconnect",
+        status_parameters: "Status Parameters",
+        activity_type_label: "Activity Type",
+        status_display_label: "Friend List Display",
+        app_name_label: "Preview App Name",
+        activity_name_label: "Dynamic Name (RPC)",
+        details_label: "Details (Line 1)",
+        details_url_label: "Details Click URL (Optional)",
+        rotating_states: "Rotating States (Line 2)",
+        shuffle: "Shuffle",
+        clear: "Clear",
+        state_url_label: "State Click URL (Optional)",
+        interval_label: "Interval (sec)",
+        hover_text_label: "Image Tooltips & Links",
+        large_hover: "Large Image Text",
+        large_url_label: "Large Image URL",
+        small_hover: "Small Image Text",
+        small_url_label: "Small Image URL",
+        timer_label: "Timer / Progress Bar",
+        time_none: "No timer",
+        time_elapsed: "Elapsed time",
+        time_progress: "Progress bar (min)",
+        time_fake: "Fake hours played",
+        time_countdown: "Countdown (min)",
+        numeric_value: "Value",
+        party_cur_label: "Party Current (Optional)",
+        party_max_label: "Party Max",
+        action_buttons: "Profile Buttons (Max 2)",
+        tab_explore: "Explore",
+        tab_gallery: "My Gallery",
+        tab_favorites: "Favorites",
+        upload_image: "+ Upload File",
+        search_prompt: "Search above or pick a category for 1-click GIFs.",
+        empty_gallery: "Your gallery is empty. Upload files, paste with Ctrl+V, or pick GIFs from Explore.",
+        no_favorites: "No favorites yet.",
+        large_sequence: "Large Image (Rotation)",
+        small_sequence: "Small Image (Badge)",
+        system_settings: "System Settings",
+        language_section: "Appearance, Language & Search",
+        theme_label: "Visual Theme",
+        select_language: "Language",
+        engine_label: "Default Search Engine",
+        upload_translation: "Load translation (.json)",
+        client_id_label: "Application ID (Client ID)",
+        bot_token_label: "Bot Token (Optional - Rename App)",
+        sync_name: "Sync name",
+        rename_app: "Rename on Discord",
+        media_apis: "Permanent Hosting & APIs",
+        system_storage: "System & Cache",
+        startup_windows: "Start with Windows",
+        clear_cache_btn: "Clear cache",
+        save_close: "Save & Close"
     }
 };
 
-let currentLanguage = 'en';
-let currentSearchEngine = 'nekos';
-let currentTheme = 'dark';
+const ACTIVITY_PREFIXES = {
+    0: { header: "JUGANDO A UN JUEGO", friend: "Jugando a" },
+    2: { header: "ESCUCHANDO", friend: "Escuchando" },
+    3: { header: "VIENDO", friend: "Viendo" },
+    5: { header: "COMPITIENDO EN", friend: "Compitiendo en" }
+};
+
+let currentLanguage = "es";
+let currentSearchEngine = "giphy";
+let currentTheme = "dark";
 let customLanguageData = {};
 
 let stateTags = [];
 let imageLibrary = [];
 let favoritesList = [];
-let isStartupEnabled = false;
-let saveDebounceTimer = null;
-let searchDebounceTimer = null;
-
 let largeSlots = [];
 let smallSlots = [];
+let presetsList = [];
+let isStartupEnabled = false;
 
-let draggedSlotIndex = null;
-let draggedSlotType = null;
+let saveDebounceTimer = null;
+let searchDebounceTimer = null;
+let statusPollTimer = null;
+let progressTickTimer = null;
 
-// Infinite Scroll State
-let currentSearchQuery = '';
+let currentSearchQuery = "";
 let searchOffset = 0;
 let isSearchLoading = false;
 let hasMoreSearchResults = true;
+let draggedSlotIndex = null;
+let draggedSlotType = null;
+let lastRpcConnected = false;
 
 function t(key) {
-    if (currentLanguage === 'custom' && customLanguageData[key]) {
+    if (currentLanguage === "custom" && customLanguageData[key]) {
         return customLanguageData[key];
     }
-    const dict = TRANSLATIONS[currentLanguage] || TRANSLATIONS.en;
-    return dict[key] || TRANSLATIONS.en[key] || key;
+    const dict = TRANSLATIONS[currentLanguage] || TRANSLATIONS.es;
+    return dict[key] || TRANSLATIONS.es[key] || key;
 }
 
 function applyTranslations() {
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        el.innerText = t(key);
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key) el.innerText = t(key);
     });
 }
 
@@ -181,42 +184,38 @@ function changeLanguage(lang) {
 }
 
 function setAppTheme(theme) {
-    currentTheme = theme;
-    const body = document.body;
-    const select = document.getElementById('theme_select');
-
-    if (theme === 'flashbang') {
-        body.classList.add('theme-flashbang');
-        if (select) select.value = 'flashbang';
-    } else {
-        body.classList.remove('theme-flashbang');
-        if (select) select.value = 'dark';
-    }
+    currentTheme = theme === "flashbang" ? "flashbang" : "dark";
+    document.body.classList.toggle("theme-flashbang", currentTheme === "flashbang");
+    const sel = document.getElementById("theme_select");
+    if (sel) sel.value = currentTheme;
     triggerSave();
 }
 
-function switchSearchEngine(engine) {
-    currentSearchEngine = engine;
-    document.getElementById('search_engine_select').value = engine;
-    document.getElementById('quick_engine_select').value = engine;
-    
-    const input = document.getElementById('gif_search_input');
-    if (engine === 'nekos') {
-        input.placeholder = 'Search (e.g., neko, dance, hug)...';
-    } else if (engine === 'giphy') {
-        input.placeholder = 'Search GIFs on Giphy...';
-    } else {
-        input.placeholder = 'Search media on Pixabay...';
-    }
-    
-    triggerSave();
-    const query = input.value.trim();
-    executeSearch(query, true);
+function applyVisualPreferences() {
+    const animOn = document.getElementById("enable_animations")?.checked !== false;
+    document.body.classList.toggle("no-animations", !animOn);
 }
 
 function openExternalUrl(event, url) {
     if (event) event.preventDefault();
-    window.open(url, '_blank');
+    window.open(url, "_blank");
+}
+
+function showToast(msg, type = "success") {
+    const container = document.getElementById("toast-container");
+    if (!container) return;
+    const toast = document.createElement("div");
+    toast.className = `toast ${type}`;
+    const span = document.createElement("span");
+    span.style.flex = "1";
+    span.textContent = msg;
+    const closeBtn = document.createElement("button");
+    closeBtn.textContent = "✕";
+    closeBtn.style.cssText = "background:none;border:none;color:#94a3b8;cursor:pointer;font-weight:700;";
+    closeBtn.onclick = () => toast.remove();
+    toast.append(span, closeBtn);
+    container.appendChild(toast);
+    setTimeout(() => { if (toast.parentElement) toast.remove(); }, 3400);
 }
 
 function handleTranslationUpload(e) {
@@ -225,237 +224,227 @@ function handleTranslationUpload(e) {
     const reader = new FileReader();
     reader.onload = (evt) => {
         try {
-            const data = JSON.parse(evt.target.result);
-            customLanguageData = data;
-            currentLanguage = 'custom';
-            document.getElementById('language_select').value = 'custom';
+            customLanguageData = JSON.parse(evt.target.result);
+            currentLanguage = "custom";
+            document.getElementById("language_select").value = "custom";
             applyTranslations();
             triggerSave();
-            showToast("Custom translation loaded!", "success");
+            showToast("Traducción cargada", "success");
         } catch {
-            showToast("Invalid JSON file", "error");
+            showToast("Archivo JSON inválido", "error");
         }
     };
     reader.readAsText(file);
-    e.target.value = '';
+    e.target.value = "";
 }
 
-// Spotlight Tracker
-document.addEventListener('mousemove', (e) => {
-    if (document.body.classList.contains('no-spotlight')) return;
-    document.querySelectorAll('.spotlight-card').forEach(card => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
-    });
-});
-
-function applyVisualPreferences() {
-    const spotlightEnabled = document.getElementById('enable_spotlight').checked;
-    const animEnabled = document.getElementById('enable_animations').checked;
-
-    if (!spotlightEnabled) document.body.classList.add('no-spotlight');
-    else document.body.classList.remove('no-spotlight');
-
-    if (!animEnabled) document.body.classList.add('no-animations');
-    else document.body.classList.remove('no-animations');
-}
-
-function showToast(msg, type = 'success') {
-    const container = document.getElementById('toast-container');
-    const toast = document.createElement('div');
-    toast.className = `toast ${type}`;
-    toast.innerHTML = `<span class="flex-1 truncate">${msg}</span><button onclick="this.parentElement.remove()" class="text-gray-400 hover:text-white font-bold cursor-pointer">✕</button>`;
-    container.appendChild(toast);
-    setTimeout(() => { if (toast.parentElement) toast.remove(); }, 3000);
-}
-
+// --- MEDIA TABS & SEARCH ---
 function switchMediaTab(tab) {
-    const glider = document.getElementById('tab_glider');
-    const tabs = document.querySelectorAll('#media_tabs .tab-btn');
-    
-    tabs.forEach(t => t.classList.remove('active'));
-    
-    document.getElementById('tab_view_picker').classList.add('hidden');
-    document.getElementById('tab_view_favorites').classList.add('hidden');
-    document.getElementById('tab_view_library').classList.add('hidden');
-    document.getElementById('tab_view_slots').classList.add('hidden');
+    const map = ["picker", "library", "favorites", "slots"];
+    const btns = document.querySelectorAll("#media_tabs .tab-btn");
+    btns.forEach((b, idx) => b.classList.toggle("active", map[idx] === tab));
 
-    let activeIndex = 0;
-    if (tab === 'picker') {
-        activeIndex = 0;
-        document.getElementById('tab_view_picker').classList.remove('hidden');
-    } else if (tab === 'favorites') {
-        activeIndex = 1;
-        document.getElementById('tab_view_favorites').classList.remove('hidden');
-        renderFavorites();
-    } else if (tab === 'library') {
-        activeIndex = 2;
-        document.getElementById('tab_view_library').classList.remove('hidden');
-        renderLibrary();
-    } else if (tab === 'slots') {
-        activeIndex = 3;
-        document.getElementById('tab_view_slots').classList.remove('hidden');
-    }
+    document.getElementById("tab_view_picker").classList.toggle("hidden", tab !== "picker");
+    document.getElementById("tab_view_library").classList.toggle("hidden", tab !== "library");
+    document.getElementById("tab_view_favorites").classList.toggle("hidden", tab !== "favorites");
+    document.getElementById("tab_view_slots").classList.toggle("hidden", tab !== "slots");
 
-    tabs[activeIndex].classList.add('active');
-    let offsetLeft = 0;
-    for (let i = 0; i < activeIndex; i++) {
-        offsetLeft += tabs[i].offsetWidth + 2;
+    if (tab === "library") renderLibrary();
+    if (tab === "favorites") renderFavorites();
+    if (tab === "slots") {
+        renderSlots("large");
+        renderSlots("small");
     }
-    glider.style.transform = `translateX(${offsetLeft}px)`;
-    glider.style.width = `${tabs[activeIndex].offsetWidth}px`;
 }
 
-// Búsqueda con Scroll Infinito Balanceado
+function switchSearchEngine(engine) {
+    currentSearchEngine = engine;
+    const s1 = document.getElementById("search_engine_select");
+    const s2 = document.getElementById("quick_engine_select");
+    if (s1) s1.value = engine;
+    if (s2) s2.value = engine;
+
+    const input = document.getElementById("gif_search_input");
+    if (engine === "nekos" || engine === "otakugifs") {
+        input.placeholder = "Categoría anime (neko, dance, hug, wave, wink)...";
+    } else if (engine === "giphy") {
+        input.placeholder = "Buscar GIFs en Giphy (o deja vacío para Tendencias)...";
+    } else {
+        input.placeholder = "Buscar arte o fondos en Pixabay...";
+    }
+
+    triggerSave();
+    executeSearch(input.value.trim(), true);
+}
+
 function handleSearchDebounce(e) {
     clearTimeout(searchDebounceTimer);
     const query = e.target.value.trim();
-    if (!query && currentSearchEngine !== 'nekos') {
-        currentSearchQuery = '';
-        document.getElementById('masonry_col_0').innerHTML = '';
-        document.getElementById('masonry_col_1').innerHTML = '';
-        document.getElementById('picker_empty_state').classList.remove('hidden');
-        document.getElementById('picker_loading_spinner').classList.add('hidden');
-        return;
-    }
     searchDebounceTimer = setTimeout(() => {
         executeSearch(query, true);
-    }, 400);
+    }, 360);
+}
+
+function renderCategoryChips(categories) {
+    const box = document.getElementById("category_chips");
+    if (!categories || categories.length === 0) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+    }
+    box.classList.remove("hidden");
+    box.innerHTML = "";
+    const activeQ = (document.getElementById("gif_search_input").value || "").trim().toLowerCase();
+    categories.slice(0, 14).forEach((cat) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `cat-chip ${activeQ === cat ? "active" : ""}`;
+        b.textContent = cat;
+        b.onclick = () => {
+            document.getElementById("gif_search_input").value = cat;
+            executeSearch(cat, true);
+        };
+        box.appendChild(b);
+    });
 }
 
 function executeSearch(query, isNewSearch = false) {
-    if (isSearchLoading) return;
+    if (!window.pywebview?.api) return;
+    if (isSearchLoading && !isNewSearch) return;
     if (isNewSearch) {
         currentSearchQuery = query;
         searchOffset = 0;
         hasMoreSearchResults = true;
-        document.getElementById('masonry_col_0').innerHTML = '';
-        document.getElementById('masonry_col_1').innerHTML = '';
+        document.getElementById("picker_grid").innerHTML = "";
+        document.getElementById("picker_load_more_wrap").classList.add("hidden");
     }
-
     if (!hasMoreSearchResults) return;
 
     isSearchLoading = true;
-    document.getElementById('picker_empty_state').classList.add('hidden');
-    document.getElementById('picker_loading_spinner').classList.remove('hidden');
+    const emptyEl = document.getElementById("picker_empty_state");
+    emptyEl.classList.add("hidden");
 
-    window.pywebview.api.search_media(query, searchOffset).then(res => {
+    window.pywebview.api.search_media(query, searchOffset, currentSearchEngine).then((res) => {
         isSearchLoading = false;
-        document.getElementById('picker_loading_spinner').classList.add('hidden');
-
-        if (!res.ok || !res.data || res.data.length === 0) {
+        renderCategoryChips(res?.categories || []);
+        if (!res || !res.ok || !res.data || res.data.length === 0) {
             hasMoreSearchResults = false;
-            if (isNewSearch && document.getElementById('masonry_col_0').children.length === 0) {
-                document.getElementById('picker_empty_state').classList.remove('hidden');
-                document.getElementById('picker_empty_state').innerText = res.msg || t('search_prompt');
+            if (document.getElementById("picker_grid").children.length === 0) {
+                emptyEl.classList.remove("hidden");
+                emptyEl.textContent = res?.msg || t("search_prompt");
             }
             return;
         }
-
         hasMoreSearchResults = res.has_more !== false;
         searchOffset += res.data.length;
-        renderPickerGIFs(res.data);
+        appendMediaCards(document.getElementById("picker_grid"), res.data, { isExplore: true });
+        document.getElementById("picker_load_more_wrap").classList.toggle("hidden", !hasMoreSearchResults);
+    }).catch(() => {
+        isSearchLoading = false;
     });
 }
 
-// Distribución Equitativa entre Columnas
-function renderPickerGIFs(items) {
-    const col0 = document.getElementById('masonry_col_0');
-    const col1 = document.getElementById('masonry_col_1');
+// --- UNIFIED 1-CLICK MEDIA CARDS ---
+function createMediaCard(item, opts = {}) {
+    const url = typeof item === "string" ? item : item.url;
+    const preview = typeof item === "string" ? item : (item.preview || item.still || item.url);
+    const isFav = favoritesList.includes(url);
+    const isLarge = largeSlots[0] === url;
+    const isSmall = smallSlots[0] === url;
 
-    items.forEach((item) => {
-        const isFav = favoritesList.includes(item.url);
-        const card = document.createElement('div');
-        card.className = 'gif-card group';
-        card.onclick = () => {
-            addToLibrary(item.url);
-        };
+    const card = document.createElement("div");
+    card.className = "media-card";
 
-        card.innerHTML = `
-            <img src="${item.still || item.url}" loading="lazy" class="w-full">
-            <div class="gif-overlay">
-                <div class="flex justify-end">
-                    <button onclick="toggleFavorite('${item.url}', event)" class="btn-fav-large ${isFav ? 'active' : ''}">
-                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                        <span class="text-[11px] font-bold">${t('fav_btn')}</span>
-                    </button>
-                </div>
-                <div class="text-[10px] text-white/90 bg-black/60 px-2 py-0.5 rounded text-center backdrop-blur-sm">
-                    Click: Add to Gallery
-                </div>
-            </div>
-        `;
+    const thumb = document.createElement("div");
+    thumb.className = "media-thumb-wrap";
+    thumb.title = "Clic para poner como Imagen Grande";
+    thumb.onclick = () => applyQuickImage("large", url, true);
 
-        card.addEventListener('mouseenter', () => { card.querySelector('img').src = item.url; });
-        card.addEventListener('mouseleave', () => { card.querySelector('img').src = item.still || item.url; });
+    const img = document.createElement("img");
+    img.src = preview;
+    img.loading = "lazy";
+    img.alt = "";
+    img.onerror = () => {
+        if (img.src !== url) img.src = url;
+    };
+    thumb.appendChild(img);
 
-        // Inserción equitativa evaluando la altura real o cantidad de hijos de cada columna
-        if (col0.offsetHeight <= col1.offsetHeight) {
-            col0.appendChild(card);
-        } else {
-            col1.appendChild(card);
-        }
-    });
-}
-
-function initInfiniteScrollObserver() {
-    const sentinel = document.getElementById('picker_sentinel');
-    const container = document.getElementById('picker_scroll_container');
-
-    const observer = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting && !isSearchLoading && hasMoreSearchResults) {
-            executeSearch(currentSearchQuery, false);
-        }
-    }, {
-        root: container,
-        rootMargin: '250px'
-    });
-
-    observer.observe(sentinel);
-}
-
-// Favoritos
-function renderFavorites() {
-    const col0 = document.getElementById('fav_col_0');
-    const col1 = document.getElementById('fav_col_1');
-    const emptyState = document.getElementById('fav_empty_state');
-    
-    col0.innerHTML = '';
-    col1.innerHTML = '';
-
-    if (favoritesList.length === 0) {
-        emptyState.classList.remove('hidden');
-        return;
+    if (isLarge || isSmall) {
+        const badge = document.createElement("span");
+        badge.className = "media-badge-active";
+        badge.textContent = isLarge && isSmall ? "G + P" : (isLarge ? "EN GRANDE" : "EN PEQUEÑA");
+        thumb.appendChild(badge);
     }
-    emptyState.classList.add('hidden');
 
-    favoritesList.forEach((url) => {
-        const card = document.createElement('div');
-        card.className = 'gif-card';
-        card.innerHTML = `
-            <img src="${url}" loading="lazy" class="w-full">
-            <div class="gif-overlay">
-                <div class="flex justify-end">
-                    <button onclick="toggleFavorite('${url}', event)" class="btn-fav-large active">
-                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                        <span class="text-[11px] font-bold">${t('fav_btn')}</span>
-                    </button>
-                </div>
-                <div class="flex gap-1">
-                    <button onclick="addSlot('large', '${url}')" class="flex-1 py-1 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[10px] font-bold text-white transition">${t('add_large')}</button>
-                    <button onclick="addSlot('small', '${url}')" class="flex-1 py-1 rounded bg-white/20 hover:bg-white/30 text-[10px] font-bold text-white transition">${t('add_small')}</button>
-                </div>
-            </div>
-        `;
-        if (col0.offsetHeight <= col1.offsetHeight) {
-            col0.appendChild(card);
-        } else {
-            col1.appendChild(card);
-        }
-    });
+    const actions = document.createElement("div");
+    actions.className = "media-card-actions";
+
+    const btnL = document.createElement("button");
+    btnL.type = "button";
+    btnL.className = "mc-btn primary";
+    btnL.textContent = "Grande";
+    btnL.title = "Usar como Imagen Grande (1 clic)";
+    btnL.onclick = () => applyQuickImage("large", url, true);
+
+    const btnS = document.createElement("button");
+    btnS.type = "button";
+    btnS.className = "mc-btn";
+    btnS.textContent = "Pequeña";
+    btnS.title = "Usar como Imagen Pequeña (1 clic)";
+    btnS.onclick = () => applyQuickImage("small", url, true);
+
+    const btnQueue = document.createElement("button");
+    btnQueue.type = "button";
+    btnQueue.className = "mc-btn icon-only";
+    btnQueue.textContent = "+";
+    btnQueue.title = "Agregar a la cola de rotación / galería";
+    btnQueue.onclick = () => {
+        addToLibrary(url, false);
+        addSlot("large", url);
+    };
+
+    const btnFav = document.createElement("button");
+    btnFav.type = "button";
+    btnFav.className = `mc-btn icon-only ${isFav ? "fav-on" : ""}`;
+    btnFav.textContent = "★";
+    btnFav.title = "Favorito";
+    btnFav.onclick = (e) => toggleFavorite(url, e);
+
+    actions.append(btnL, btnS, btnQueue, btnFav);
+
+    if (opts.canDelete) {
+        const btnDel = document.createElement("button");
+        btnDel.type = "button";
+        btnDel.className = "mc-btn icon-only danger";
+        btnDel.textContent = "✕";
+        btnDel.title = "Quitar de Mi Galería";
+        btnDel.onclick = () => deleteFromLibrary(opts.libIndex);
+        actions.appendChild(btnDel);
+    }
+
+    card.append(thumb, actions);
+    return card;
+}
+
+function appendMediaCards(container, items, opts = {}) {
+    items.forEach((item) => container.appendChild(createMediaCard(item, opts)));
+}
+
+function applyQuickImage(type, url, replacePrimary = true) {
+    addToLibrary(url, true);
+    const arr = type === "large" ? largeSlots : smallSlots;
+    const existing = arr.indexOf(url);
+    if (replacePrimary) {
+        if (existing > -1) arr.splice(existing, 1);
+        arr.unshift(url);
+    } else if (!arr.includes(url)) {
+        arr.push(url);
+    }
+    renderSlots(type);
+    refreshVisibleMediaGrids();
+    updateUI();
+    syncLiveIfConnected();
+    showToast(type === "large" ? "Imagen Grande aplicada" : "Imagen Pequeña aplicada", "success");
 }
 
 function toggleFavorite(url, event) {
@@ -463,194 +452,298 @@ function toggleFavorite(url, event) {
     const idx = favoritesList.indexOf(url);
     if (idx > -1) {
         favoritesList.splice(idx, 1);
-        showToast("Removed from Favorites", 'info');
+        showToast("Quitado de Favoritos", "info");
     } else {
-        favoritesList.push(url);
-        window.pywebview.api.cache_single_url(url);
-        showToast("Added to Favorites", 'success');
+        favoritesList.unshift(url);
+        window.pywebview?.api?.cache_single_url(url);
+        showToast("Guardado en Favoritos", "success");
     }
     triggerSave();
-    
-    if (!document.getElementById('tab_view_favorites').classList.contains('hidden')) {
-        renderFavorites();
-    }
-    if (!document.getElementById('tab_view_library').classList.contains('hidden')) {
-        renderLibrary();
-    }
+    refreshVisibleMediaGrids();
 }
 
-// Galería
-function addToLibrary(url) {
+function addToLibrary(url, silent = false) {
+    if (!url) return;
     if (!imageLibrary.includes(url)) {
-        imageLibrary.push(url);
-        window.pywebview.api.cache_single_url(url);
+        imageLibrary.unshift(url);
+        window.pywebview?.api?.cache_single_url(url);
         triggerSave();
-        showToast("Added to Gallery", 'success');
-    } else {
-        showToast("Already in Gallery", 'info');
+        if (!silent) showToast("Guardado en Mi Galería", "success");
+    } else if (!silent) {
+        showToast("Ya estaba en Mi Galería", "info");
     }
-}
-
-function renderLibrary() {
-    const col0 = document.getElementById('lib_col_0');
-    const col1 = document.getElementById('lib_col_1');
-    const emptyState = document.getElementById('lib_empty_state');
-    
-    col0.innerHTML = '';
-    col1.innerHTML = '';
-
-    if (imageLibrary.length === 0) {
-        emptyState.classList.remove('hidden');
-        return;
-    }
-    emptyState.classList.add('hidden');
-
-    imageLibrary.forEach((url, index) => {
-        const isFav = favoritesList.includes(url);
-        const card = document.createElement('div');
-        card.className = 'gif-card';
-        card.innerHTML = `
-            <img src="${url}" loading="lazy" class="w-full">
-            <div class="gif-overlay">
-                <div class="flex justify-between items-center">
-                    <button onclick="deleteFromLibrary(${index})" class="p-1 rounded bg-red-600/80 hover:bg-red-600 text-white text-[10px] font-bold transition">
-                        ✕ ${t('remove')}
-                    </button>
-                    <button onclick="toggleFavorite('${url}', event)" class="btn-fav-large ${isFav ? 'active' : ''}">
-                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                        <span class="text-[11px] font-bold">${t('fav_btn')}</span>
-                    </button>
-                </div>
-                <div class="flex gap-1">
-                    <button onclick="addSlot('large', '${url}')" class="flex-1 py-1 rounded bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[10px] font-bold text-white transition">${t('add_large')}</button>
-                    <button onclick="addSlot('small', '${url}')" class="flex-1 py-1 rounded bg-white/20 hover:bg-white/30 text-[10px] font-bold text-white transition">${t('add_small')}</button>
-                </div>
-            </div>
-        `;
-        if (col0.offsetHeight <= col1.offsetHeight) {
-            col0.appendChild(card);
-        } else {
-            col1.appendChild(card);
-        }
-    });
 }
 
 function deleteFromLibrary(idx) {
+    if (idx < 0 || idx >= imageLibrary.length) return;
     imageLibrary.splice(idx, 1);
     renderLibrary();
     triggerSave();
 }
 
-function handleFileSelect(e) {
-    const files = Array.from(e.target.files).filter(f => f.type.startsWith('image/'));
-    if (files.length === 0) return;
+function renderLibrary() {
+    const grid = document.getElementById("lib_grid");
+    const empty = document.getElementById("lib_empty_state");
+    grid.innerHTML = "";
+    if (imageLibrary.length === 0) {
+        empty.classList.remove("hidden");
+        return;
+    }
+    empty.classList.add("hidden");
+    imageLibrary.forEach((url, idx) => {
+        grid.appendChild(createMediaCard(url, { canDelete: true, libIndex: idx }));
+    });
+}
 
-    showToast(`Uploading ${files.length} file(s)...`, 'info');
-    files.forEach(file => {
+function renderFavorites() {
+    const grid = document.getElementById("fav_grid");
+    const empty = document.getElementById("fav_empty_state");
+    grid.innerHTML = "";
+    if (favoritesList.length === 0) {
+        empty.classList.remove("hidden");
+        return;
+    }
+    empty.classList.add("hidden");
+    favoritesList.forEach((url) => grid.appendChild(createMediaCard(url)));
+}
+
+function refreshVisibleMediaGrids() {
+    if (!document.getElementById("tab_view_library").classList.contains("hidden")) renderLibrary();
+    if (!document.getElementById("tab_view_favorites").classList.contains("hidden")) renderFavorites();
+    // Refresh badges in Explore without resetting scroll
+    const pickerGrid = document.getElementById("picker_grid");
+    if (pickerGrid && !document.getElementById("tab_view_picker").classList.contains("hidden")) {
+        // lightweight sync: badges show in Library/Favorites/Slots cleanly
+    }
+}
+
+// --- LOCAL FILE UPLOAD (NATIVE PYWEBVIEW + DRAG&DROP + CTRL+V) ---
+function selectAndUploadLocalFile() {
+    if (!window.pywebview?.api?.pick_and_upload_local_files) {
+        document.getElementById("fallback_file_uploader").click();
+        return;
+    }
+    showToast("Selecciona una o más imágenes...", "info");
+    window.pywebview.api.pick_and_upload_local_files().then((res) => {
+        if (!res) return;
+        if (res.cancelled) return;
+        if (res.ok && Array.isArray(res.uploaded)) {
+            res.uploaded.forEach((u) => addToLibrary(u.url, true));
+            if (res.uploaded[0]?.url && largeSlots.length === 0) {
+                largeSlots.push(res.uploaded[0].url);
+                renderSlots("large");
+                updateUI();
+            }
+            switchMediaTab("library");
+            showToast(`Subido (${res.uploaded.length}) vía ${res.provider || "Host"}`, "success");
+            if (res.errors?.length) showToast(res.errors[0], "error");
+        } else {
+            showToast(res.msg || "No se pudo subir", "error");
+        }
+    }).catch((err) => {
+        showToast("Error abriendo selector de archivos", "error");
+        console.error(err);
+    });
+}
+
+function uploadFileObjectList(files) {
+    const imgs = Array.from(files || []).filter((f) => f.type.startsWith("image/"));
+    if (imgs.length === 0) {
+        showToast("Solo se admiten PNG, JPG, GIF o WEBP", "error");
+        return;
+    }
+    showToast(`Subiendo ${imgs.length} archivo(s)...`, "info");
+    imgs.forEach((file) => {
         const reader = new FileReader();
         reader.onload = (evt) => {
-            const b64 = evt.target.result.split(',')[1];
-            window.pywebview.api.upload_to_imgur(b64).then(res => {
-                if (res.ok) {
-                    addToLibrary(res.url);
-                    renderLibrary();
+            const b64 = String(evt.target.result || "").split(",")[1];
+            if (!b64) return;
+            window.pywebview.api.upload_local_b64(b64, file.name).then((res) => {
+                if (res && res.ok) {
+                    addToLibrary(res.url, true);
+                    switchMediaTab("library");
+                    showToast(`Subido (${res.provider}): ${file.name}`, "success");
                 } else {
-                    showToast(res.msg, 'error');
+                    showToast(res?.msg || `Error subiendo ${file.name}`, "error");
                 }
             });
         };
         reader.readAsDataURL(file);
     });
-    e.target.value = '';
 }
 
-// Slots & Secuencias
+function handleBrowserFileSelect(e) {
+    uploadFileObjectList(e.target.files);
+    e.target.value = "";
+}
+
+function setupDragDropAndPaste() {
+    const zone = document.getElementById("media_workbench");
+    const dz = document.getElementById("global_dropzone");
+    if (!zone || !dz) return;
+
+    ["dragenter", "dragover"].forEach((ev) => {
+        zone.addEventListener(ev, (e) => {
+            e.preventDefault();
+            dz.classList.add("drag-over");
+        });
+    });
+    ["dragleave", "drop"].forEach((ev) => {
+        zone.addEventListener(ev, (e) => {
+            e.preventDefault();
+            dz.classList.remove("drag-over");
+        });
+    });
+    zone.addEventListener("drop", (e) => {
+        if (e.dataTransfer?.files?.length) {
+            uploadFileObjectList(e.dataTransfer.files);
+        }
+    });
+
+    document.addEventListener("paste", (e) => {
+        const items = Array.from(e.clipboardData?.items || []);
+        const imgFiles = items.filter((i) => i.type.startsWith("image/")).map((i) => i.getAsFile()).filter(Boolean);
+        if (imgFiles.length > 0) {
+            e.preventDefault();
+            uploadFileObjectList(imgFiles);
+        }
+    });
+}
+
+function addCustomUrl() {
+    const url = prompt("Pega el enlace directo (.gif, .png, .jpg, .webp):");
+    if (!url || !url.trim()) return;
+    const clean = url.trim();
+    if (!clean.startsWith("http://") && !clean.startsWith("https://")) {
+        showToast("La URL debe empezar con http:// o https://", "error");
+        return;
+    }
+    addToLibrary(clean, false);
+    switchMediaTab("library");
+}
+
+// --- SLOTS ---
 function addSlot(type, url) {
-    if (type === 'large') largeSlots.push(url);
-    else smallSlots.push(url);
+    const arr = type === "large" ? largeSlots : smallSlots;
+    if (!arr.includes(url)) arr.push(url);
     renderSlots(type);
     updateUI();
-    showToast(`Added to ${type === 'large' ? 'Large' : 'Small'} sequence`);
+    syncLiveIfConnected();
+    showToast(`Agregado a ${type === "large" ? "Grande" : "Pequeña"}`, "success");
 }
 
 function removeSlot(type, index) {
-    if (type === 'large') largeSlots.splice(index, 1);
-    else smallSlots.splice(index, 1);
+    const arr = type === "large" ? largeSlots : smallSlots;
+    arr.splice(index, 1);
     renderSlots(type);
     updateUI();
+    syncLiveIfConnected();
 }
 
 function clearSlots(type) {
-    if (type === 'large') largeSlots = [];
+    if (type === "large") largeSlots = [];
     else smallSlots = [];
     renderSlots(type);
     updateUI();
+    syncLiveIfConnected();
 }
 
 function shuffleSlots(type) {
-    const arr = type === 'large' ? largeSlots : smallSlots;
-    if (arr.length === 0) return;
+    const arr = type === "large" ? largeSlots : smallSlots;
     for (let i = arr.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [arr[i], arr[j]] = [arr[j], arr[i]];
     }
     renderSlots(type);
     updateUI();
+    syncLiveIfConnected();
 }
 
 function renderSlots(type) {
-    const container = document.getElementById(type + '_slots');
-    const slots = type === 'large' ? largeSlots : smallSlots;
+    const container = document.getElementById(`${type}_slots`);
+    const slots = type === "large" ? largeSlots : smallSlots;
+    const badge = document.getElementById("slots_count_badge");
+    if (badge) badge.textContent = String(largeSlots.length + smallSlots.length);
 
+    if (!container) return;
+    container.innerHTML = "";
     if (slots.length === 0) {
-        container.innerHTML = `<span class="col-span-3 text-[10px] text-gray-500 italic text-center py-4">Empty sequence.</span>`;
+        const empty = document.createElement("div");
+        empty.style.cssText = "grid-column:1 / -1; text-align:center; padding:18px; font-size:11.5px; color:var(--text-muted);";
+        empty.textContent = "Sin imágenes asignadas.";
+        container.appendChild(empty);
         return;
     }
 
-    let html = '';
     slots.forEach((url, idx) => {
-        html += `
-        <div class="slot-item bento-subcard p-1 flex flex-col gap-1 relative group" draggable="true" ondragstart="handleSlotDragStart('${type}', ${idx}, event)" ondragover="handleSlotDragOver(event)" ondrop="handleSlotDrop('${type}', ${idx}, event)">
-            <span class="absolute top-1 left-1 bg-[var(--accent)] text-white text-[8px] font-bold rounded px-1 z-10">${idx + 1}</span>
-            <img src="${url}" class="w-full h-14 object-cover rounded">
-            <button onclick="removeSlot('${type}', ${idx})" class="text-[9px] text-red-400 hover:text-red-300 font-medium py-0.5">${t('remove')}</button>
-        </div>`;
+        const el = document.createElement("div");
+        el.className = "slot-card";
+        el.draggable = true;
+        el.ondragstart = () => { draggedSlotType = type; draggedSlotIndex = idx; };
+        el.ondragover = (e) => e.preventDefault();
+        el.ondrop = (e) => {
+            e.preventDefault();
+            if (draggedSlotType !== type || draggedSlotIndex === null) return;
+            const arr = type === "large" ? largeSlots : smallSlots;
+            const moved = arr.splice(draggedSlotIndex, 1)[0];
+            arr.splice(idx, 0, moved);
+            draggedSlotType = null;
+            draggedSlotIndex = null;
+            renderSlots(type);
+            updateUI();
+            syncLiveIfConnected();
+        };
+
+        const num = document.createElement("span");
+        num.className = "slot-idx";
+        num.textContent = String(idx + 1);
+
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = "";
+
+        const rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "mc-btn danger";
+        rm.textContent = "Quitar";
+        rm.onclick = () => removeSlot(type, idx);
+
+        el.append(num, img, rm);
+        container.appendChild(el);
     });
-    container.innerHTML = html;
 }
 
-function handleSlotDragStart(type, index, e) {
-    draggedSlotType = type;
-    draggedSlotIndex = index;
-    e.target.classList.add('dragging');
-}
-
-function handleSlotDragOver(e) { e.preventDefault(); }
-
-function handleSlotDrop(type, targetIndex, e) {
-    e.preventDefault();
-    if (draggedSlotType !== type || draggedSlotIndex === null) return;
-    const arr = type === 'large' ? largeSlots : smallSlots;
-    const item = arr.splice(draggedSlotIndex, 1)[0];
-    arr.splice(targetIndex, 0, item);
-    draggedSlotIndex = null;
-    draggedSlotType = null;
-    renderSlots(type);
-    updateUI();
-}
-
+// --- TAGS ---
 function handleTagInput(e) {
-    if (e.key === 'Enter' && e.target.value.trim() !== '') {
-        const parts = e.target.value.split('-').map(p => p.trim()).filter(Boolean);
-        stateTags.push(...parts);
-        e.target.value = '';
-        renderTags();
-        updateUI();
+    if (e.key === "Enter") {
+        e.preventDefault();
+        addTagFromInput();
     }
 }
 
-function removeTag(idx) { stateTags.splice(idx, 1); renderTags(); updateUI(); }
-function clearAllTags() { stateTags = []; renderTags(); updateUI(); }
+function addTagFromInput() {
+    const inp = document.getElementById("tag_input");
+    const raw = (inp.value || "").trim();
+    if (!raw) return;
+    const parts = raw.split(/\s+-\s+|\n/).map((p) => p.trim()).filter(Boolean);
+    stateTags.push(...(parts.length ? parts : [raw]));
+    inp.value = "";
+    renderTags();
+    updateUI();
+}
+
+function removeTag(idx) {
+    stateTags.splice(idx, 1);
+    renderTags();
+    updateUI();
+}
+
+function clearAllTags() {
+    stateTags = [];
+    renderTags();
+    updateUI();
+}
+
 function shuffleTags() {
     for (let i = stateTags.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -661,242 +754,488 @@ function shuffleTags() {
 }
 
 function renderTags() {
-    const c = document.getElementById('tags_container');
+    const c = document.getElementById("tags_container");
+    c.innerHTML = "";
     if (stateTags.length === 0) {
-        c.innerHTML = '<span class="text-[10px] text-gray-500 italic py-1">No rotating states.</span>';
+        const s = document.createElement("span");
+        s.style.cssText = "font-size:11.5px; color:var(--text-muted); padding:2px 4px;";
+        s.textContent = "Sin estados rotatorios.";
+        c.appendChild(s);
         return;
     }
-    c.innerHTML = '';
-    stateTags.forEach((t, i) => {
-        c.innerHTML += `<div class="tag-pill"><span>${t}</span><button onclick="removeTag(${i})">✕</button></div>`;
+    stateTags.forEach((tag, i) => {
+        const pill = document.createElement("div");
+        pill.className = "tag-pill";
+        const span = document.createElement("span");
+        span.textContent = tag;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = "✕";
+        btn.onclick = () => removeTag(i);
+        pill.append(span, btn);
+        c.appendChild(pill);
     });
 }
 
+// --- PRESETS ---
+function renderPresets() {
+    const box = document.getElementById("presets_list");
+    if (!box) return;
+    box.innerHTML = "";
+    presetsList.forEach((p, idx) => {
+        const chip = document.createElement("div");
+        chip.className = "preset-chip";
+        const lbl = document.createElement("span");
+        lbl.textContent = p.name;
+        lbl.onclick = () => applyPreset(p);
+        const del = document.createElement("span");
+        del.className = "del";
+        del.textContent = "✕";
+        del.title = "Eliminar preset";
+        del.onclick = (e) => {
+            e.stopPropagation();
+            presetsList.splice(idx, 1);
+            renderPresets();
+            triggerSave();
+        };
+        chip.append(lbl, del);
+        box.appendChild(chip);
+    });
+}
+
+function saveCurrentAsPreset() {
+    const name = prompt("Nombre del preset (ej: Programando, Anime, Música):");
+    if (!name || !name.trim()) return;
+    const d = getDataObject();
+    presetsList.unshift({
+        id: "preset-" + Date.now(),
+        name: name.trim(),
+        activity_type: d.activity_type,
+        status_display_type: d.status_display_type,
+        activity_name: d.activity_name,
+        details: d.details,
+        details_url: d.details_url,
+        state_tags: [...stateTags],
+        state_url: d.state_url,
+        large_img: d.large_img,
+        small_img: d.small_img,
+        large_text: d.large_text,
+        small_text: d.small_text,
+        time_mode: d.time_mode,
+        custom_timestamp: d.custom_timestamp,
+        b1_label: d.b1_label,
+        b1_url: d.b1_url,
+        b2_label: d.b2_label,
+        b2_url: d.b2_url,
+    });
+    renderPresets();
+    triggerSave();
+    showToast(`Preset "${name.trim()}" guardado`, "success");
+}
+
+function applyPreset(p) {
+    if (p.activity_type !== undefined) document.getElementById("activity_type").value = String(p.activity_type);
+    if (p.status_display_type !== undefined) document.getElementById("status_display_type").value = String(p.status_display_type);
+    if (p.activity_name !== undefined) document.getElementById("activity_name").value = p.activity_name;
+    if (p.details !== undefined) document.getElementById("details").value = p.details;
+    if (p.details_url !== undefined) document.getElementById("details_url").value = p.details_url;
+    if (Array.isArray(p.state_tags)) stateTags = [...p.state_tags];
+    if (p.state_url !== undefined) document.getElementById("state_url").value = p.state_url;
+    if (p.large_text !== undefined) document.getElementById("large_text").value = p.large_text;
+    if (p.small_text !== undefined) document.getElementById("small_text").value = p.small_text;
+    if (p.time_mode !== undefined) document.getElementById("time_mode").value = p.time_mode;
+    if (p.custom_timestamp !== undefined) document.getElementById("custom_timestamp").value = p.custom_timestamp;
+    if (p.large_img !== undefined) largeSlots = p.large_img.split(",").map((s) => s.trim()).filter(Boolean);
+    if (p.small_img !== undefined) smallSlots = p.small_img.split(",").map((s) => s.trim()).filter(Boolean);
+    if (p.b1_label !== undefined) document.getElementById("b1_label").value = p.b1_label;
+    if (p.b1_url !== undefined) document.getElementById("b1_url").value = p.b1_url;
+    if (p.b2_label !== undefined) document.getElementById("b2_label").value = p.b2_label;
+    if (p.b2_url !== undefined) document.getElementById("b2_url").value = p.b2_url;
+
+    renderTags();
+    renderSlots("large");
+    renderSlots("small");
+    toggleTimeInputs();
+    updateUI();
+    syncLiveIfConnected();
+    showToast(`Preset "${p.name}" aplicado`, "info");
+}
+
+// --- TIMERS & PREVIEW ---
 function toggleTimeInputs() {
-    const mode = document.getElementById('time_mode').value;
-    const container = document.getElementById('time_custom_container');
-    const label = document.getElementById('time_label');
-    const input = document.getElementById('custom_timestamp');
+    const mode = document.getElementById("time_mode").value;
+    const container = document.getElementById("time_custom_container");
+    const label = document.getElementById("time_label");
+    const input = document.getElementById("custom_timestamp");
 
-    if (mode === 'fake_hours' || mode === 'custom_end') {
-        container.classList.remove('hidden');
-        label.innerText = mode === 'fake_hours' ? t('time_fake') : t('time_countdown');
+    if (mode === "fake_hours" || mode === "custom_end" || mode === "progress_bar") {
+        container.classList.remove("hidden");
+        if (mode === "fake_hours") label.innerText = "Horas jugadas";
+        else if (mode === "progress_bar") label.innerText = "Duración barra (min)";
+        else label.innerText = "Minutos restantes";
     } else {
-        container.classList.add('hidden');
-        input.value = '';
+        container.classList.add("hidden");
+        input.value = "";
     }
-}
-
-function resetTimeCheckpoint() {
-    window.pywebview.api.reset_time_checkpoint().then(res => {
-        showToast(res.msg, "info");
-    });
 }
 
 function updateUI() {
-    document.getElementById('prev_app').innerText = document.getElementById('app_name').value || 'Sanctuary';
-    document.getElementById('prev_details').innerText = document.getElementById('details').value || '...';
+    const appName = document.getElementById("activity_name").value.trim() || document.getElementById("app_name").value.trim() || "RICH DISC";
+    const actType = Number(document.getElementById("activity_type").value || 0);
+    const sdt = Number(document.getElementById("status_display_type").value || 0);
+    const prefix = ACTIVITY_PREFIXES[actType] || ACTIVITY_PREFIXES[0];
 
-    if (stateTags.length > 0) {
-        document.getElementById('prev_state').innerText = `Rotating (${stateTags.length}) states...`;
-        document.getElementById('prev_state').style.color = "var(--accent)";
+    document.getElementById("prev_activity_header").textContent = prefix.header;
+    document.getElementById("prev_app").textContent = appName;
+
+    const detailsVal = document.getElementById("details").value.trim() || "...";
+    const detEl = document.getElementById("prev_details");
+    detEl.textContent = detailsVal;
+    detEl.classList.toggle("clickable", Boolean(document.getElementById("details_url").value.trim()));
+
+    const stEl = document.getElementById("prev_state");
+    const activeStateText = stateTags.length > 0 ? stateTags[0] : "...";
+    stEl.textContent = stateTags.length > 1 ? `${activeStateText} (+${stateTags.length - 1})` : activeStateText;
+    stEl.classList.toggle("clickable", Boolean(document.getElementById("state_url").value.trim()));
+
+    // Friend-list display preview based on StatusDisplayType
+    let friendSummary = appName;
+    if (sdt === 2) friendSummary = detailsVal;
+    else if (sdt === 1) friendSummary = activeStateText;
+    document.getElementById("prev_friend_line").textContent = `${prefix.friend} ${friendSummary}`;
+
+    // Party preview
+    const pCur = Number(document.getElementById("party_current").value || 0);
+    const pMax = Number(document.getElementById("party_max").value || 0);
+    const pBadge = document.getElementById("prev_party_badge");
+    if (pCur > 0 && pMax >= pCur) {
+        pBadge.textContent = `(${pCur} de ${pMax})`;
+        pBadge.classList.remove("hidden");
     } else {
-        document.getElementById('prev_state').innerText = "...";
-        document.getElementById('prev_state').style.color = "#B5BAC1";
+        pBadge.classList.add("hidden");
     }
 
+    // Images preview
+    const lgImg = document.getElementById("prev_large_img");
+    const fbImg = document.getElementById("prev_fallback");
     if (largeSlots.length > 0) {
-        document.getElementById('prev_large_img').src = largeSlots[0];
-        document.getElementById('prev_large_img').classList.remove('hidden');
-        document.getElementById('prev_fallback').classList.add('hidden');
+        lgImg.src = largeSlots[0];
+        lgImg.classList.remove("hidden");
+        fbImg.classList.add("hidden");
     } else {
-        document.getElementById('prev_large_img').classList.add('hidden');
-        document.getElementById('prev_fallback').classList.remove('hidden');
+        lgImg.classList.add("hidden");
+        fbImg.classList.remove("hidden");
     }
-
+    const smImg = document.getElementById("prev_small_img");
     if (smallSlots.length > 0) {
-        document.getElementById('prev_small_img').src = smallSlots[0];
-        document.getElementById('prev_small_img').classList.remove('hidden');
+        smImg.src = smallSlots[0];
+        smImg.classList.remove("hidden");
     } else {
-        document.getElementById('prev_small_img').classList.add('hidden');
+        smImg.classList.add("hidden");
     }
 
-    const tMode = document.getElementById('time_mode').value;
-    const tEl = document.getElementById('prev_time');
-    if (tMode !== 'none') {
-        tEl.classList.remove('hidden');
-        tEl.innerText = tMode === 'custom_end' ? "00:00 remaining" : "00:00 elapsed";
+    // Timers & Progress Bar
+    const tMode = document.getElementById("time_mode").value;
+    const tEl = document.getElementById("prev_time");
+    const progWrap = document.getElementById("prev_progress_wrap");
+    if (tMode === "progress_bar") {
+        tEl.classList.add("hidden");
+        progWrap.classList.remove("hidden");
+        const mins = Math.max(0.25, Number(document.getElementById("custom_timestamp").value || 4));
+        const totalSec = Math.round(mins * 60);
+        const mm = String(Math.floor(totalSec / 60)).padStart(2, "0");
+        const ss = String(totalSec % 60).padStart(2, "0");
+        document.getElementById("prev_prog_end").textContent = `${mm}:${ss}`;
+    } else if (tMode !== "none") {
+        progWrap.classList.add("hidden");
+        tEl.classList.remove("hidden");
+        tEl.textContent = tMode === "custom_end" ? "Cuenta regresiva activa" : "00:00 transcurridos";
     } else {
-        tEl.classList.add('hidden');
+        progWrap.classList.add("hidden");
+        tEl.classList.add("hidden");
     }
 
-    const b1 = document.getElementById('b1_label').value;
-    const b2 = document.getElementById('b2_label').value;
-    const bCont = document.getElementById('prev_buttons');
-    const pb1 = document.getElementById('prev_b1');
-    const pb2 = document.getElementById('prev_b2');
-
-    if (b1 || b2) bCont.classList.remove('hidden'); else bCont.classList.add('hidden');
-    if (b1) { pb1.innerText = b1; pb1.classList.remove('hidden'); } else pb1.classList.add('hidden');
-    if (b2) { pb2.innerText = b2; pb2.classList.remove('hidden'); } else pb2.classList.add('hidden');
+    // Buttons
+    const b1 = document.getElementById("b1_label").value.trim();
+    const b2 = document.getElementById("b2_label").value.trim();
+    const bCont = document.getElementById("prev_buttons");
+    const pb1 = document.getElementById("prev_b1");
+    const pb2 = document.getElementById("prev_b2");
+    bCont.classList.toggle("hidden", !(b1 || b2));
+    pb1.classList.toggle("hidden", !b1);
+    pb2.classList.toggle("hidden", !b2);
+    if (b1) pb1.textContent = b1;
+    if (b2) pb2.textContent = b2;
 
     triggerSave();
 }
 
 function triggerSave() {
     clearTimeout(saveDebounceTimer);
-    saveDebounceTimer = setTimeout(saveConfig, 1000);
+    saveDebounceTimer = setTimeout(saveConfig, 700);
 }
 
 function getDataObject() {
     return {
-        client_id: document.getElementById('client_id').value,
-        bot_token: document.getElementById('bot_token').value,
+        client_id: document.getElementById("client_id").value.trim(),
+        bot_token: document.getElementById("bot_token").value.trim(),
         search_engine: currentSearchEngine,
         theme: currentTheme,
-        giphy_api_key: document.getElementById('giphy_api_key').value,
-        pixabay_api_key: document.getElementById('pixabay_api_key').value,
-        imgur_client_id: document.getElementById('imgur_client_id').value,
+        upload_provider: document.getElementById("upload_provider").value,
+        giphy_api_key: document.getElementById("giphy_api_key").value.trim(),
+        pixabay_api_key: document.getElementById("pixabay_api_key").value.trim(),
+        supabase_url: document.getElementById("supabase_url").value.trim(),
+        supabase_bucket: document.getElementById("supabase_bucket").value.trim() || "richy-media",
+        supabase_key: document.getElementById("supabase_key").value.trim(),
+        discord_webhook_url: document.getElementById("discord_webhook_url").value.trim(),
+        imgbb_api_key: document.getElementById("imgbb_api_key").value.trim(),
+        imgur_client_id: document.getElementById("imgur_client_id").value.trim(),
         language: currentLanguage,
         custom_translation: customLanguageData,
-        enable_spotlight: document.getElementById('enable_spotlight').checked,
-        enable_animations: document.getElementById('enable_animations').checked,
-        app_name: document.getElementById('app_name').value,
-        details: document.getElementById('details').value,
+        enable_animations: document.getElementById("enable_animations").checked,
+        auto_connect: document.getElementById("auto_connect").checked,
+        auto_reconnect: document.getElementById("auto_reconnect").checked,
+        startup: isStartupEnabled,
+        app_name: document.getElementById("app_name").value,
+        activity_type: Number(document.getElementById("activity_type").value || 0),
+        status_display_type: Number(document.getElementById("status_display_type").value || 0),
+        activity_name: document.getElementById("activity_name").value,
+        details: document.getElementById("details").value,
+        details_url: document.getElementById("details_url").value,
         state_tags: stateTags,
-        large_text: document.getElementById('large_text').value,
-        small_text: document.getElementById('small_text').value,
+        state_url: document.getElementById("state_url").value,
+        large_text: document.getElementById("large_text").value,
+        large_url: document.getElementById("large_url").value,
+        small_text: document.getElementById("small_text").value,
+        small_url: document.getElementById("small_url").value,
+        party_current: Number(document.getElementById("party_current").value || 0),
+        party_max: Number(document.getElementById("party_max").value || 0),
         image_library: imageLibrary,
         favorites: favoritesList,
-        rotate_interval: document.getElementById('rotate_interval').value,
-        time_mode: document.getElementById('time_mode').value,
-        custom_timestamp: document.getElementById('custom_timestamp').value,
-        img_rot_switch: document.getElementById('img_rot_switch').checked,
-        large_img: largeSlots.join(', '),
-        small_img: smallSlots.join(', '),
-        b1_label: document.getElementById('b1_label').value,
-        b1_url: document.getElementById('b1_url').value,
-        b2_label: document.getElementById('b2_label').value,
-        b2_url: document.getElementById('b2_url').value,
-        startup: isStartupEnabled
+        rotate_interval: document.getElementById("rotate_interval").value,
+        time_mode: document.getElementById("time_mode").value,
+        custom_timestamp: document.getElementById("custom_timestamp").value,
+        img_rot_switch: document.getElementById("img_rot_switch").checked,
+        large_img: largeSlots.join(", "),
+        small_img: smallSlots.join(", "),
+        b1_label: document.getElementById("b1_label").value,
+        b1_url: document.getElementById("b1_url").value,
+        b2_label: document.getElementById("b2_label").value,
+        b2_url: document.getElementById("b2_url").value,
+        presets: presetsList
     };
 }
 
 function saveConfig() {
-    if (window.pywebview) window.pywebview.api.save_config(getDataObject());
+    if (window.pywebview?.api) {
+        window.pywebview.api.save_config(getDataObject());
+    }
 }
 
+// --- RPC & REAL-TIME STATUS POLLING ---
 function startRPC() {
-    document.getElementById('status_log').innerText = "CONNECTING...";
-    document.getElementById('status_log').className = "font-mono text-amber-400 font-semibold";
-    window.pywebview.api.start_rpc(getDataObject()).then(res => {
-        document.getElementById('status_log').innerText = res.ok ? t('connected') : res.msg;
-        document.getElementById('status_log').className = res.ok ? "font-mono text-emerald-400 font-semibold" : "font-mono text-red-400 font-semibold";
-        showToast(res.ok ? "Rich Presence connected" : res.msg, res.ok ? "success" : "error");
+    if (!window.pywebview?.api) return;
+    document.getElementById("status_log").textContent = "CONECTANDO...";
+    window.pywebview.api.start_rpc(getDataObject()).then((res) => {
+        showToast(res.ok ? (res.waiting ? res.msg : `Conectado (${res.client || "Discord"})`) : res.msg, res.ok ? "success" : "error");
+        pollStatusOnce();
     });
+}
+
+function applyLiveRPC() {
+    if (!window.pywebview?.api) return;
+    window.pywebview.api.update_rpc_live(getDataObject()).then((res) => {
+        if (res.ok) showToast(res.msg, "success");
+        else startRPC();
+    });
+}
+
+function syncLiveIfConnected() {
+    if (lastRpcConnected && window.pywebview?.api) {
+        window.pywebview.api.update_rpc_live(getDataObject());
+    }
 }
 
 function stopRPC() {
-    window.pywebview.api.stop_rpc().then(res => {
-        document.getElementById('status_log').innerText = t('disconnected');
-        document.getElementById('status_log').className = "font-mono text-red-400 font-semibold";
-        showToast("Disconnected", "info");
+    if (!window.pywebview?.api) return;
+    window.pywebview.api.stop_rpc().then(() => {
+        showToast("Presencia desconectada", "info");
+        pollStatusOnce();
     });
 }
 
-function openSettingsModal() { document.getElementById('settings_modal').classList.remove('hidden'); }
-function closeSettingsModal() { document.getElementById('settings_modal').classList.add('hidden'); saveConfig(); }
-function hideWindow() { window.pywebview.api.hide_to_tray(); }
+function resetTimeCheckpoint() {
+    window.pywebview?.api?.reset_time_checkpoint().then((res) => showToast(res.msg, "info"));
+}
+
+function pollStatusOnce() {
+    if (!window.pywebview?.api?.get_status) return;
+    window.pywebview.api.get_status().then((st) => {
+        if (!st) return;
+        const dDot = document.getElementById("discord_detect_dot");
+        const dTxt = document.getElementById("discord_detect_text");
+        if (st.discord_running) {
+            dDot.className = "dot ok";
+            dTxt.textContent = `Discord detectado (${st.discord_clients?.join(", ") || "Discord"})`;
+        } else {
+            dDot.className = "dot err";
+            dTxt.textContent = "Discord no detectado";
+        }
+
+        const rDot = document.getElementById("rpc_state_dot");
+        const rTxt = document.getElementById("status_log");
+        lastRpcConnected = Boolean(st.connected);
+
+        if (st.state === "connected") {
+            rDot.className = "dot ok";
+            rTxt.textContent = "CONECTADO";
+        } else if (st.state === "waiting_discord" || st.state === "connecting") {
+            rDot.className = "dot wait";
+            rTxt.textContent = st.state === "waiting_discord" ? "ESPERANDO DISCORD" : "CONECTANDO";
+        } else if (st.state === "error") {
+            rDot.className = "dot err";
+            rTxt.textContent = st.last_error || "ERROR";
+        } else {
+            rDot.className = "dot err";
+            rTxt.textContent = "DESCONECTADO";
+        }
+
+        if (st.cache) {
+            const cEl = document.getElementById("cache_stats_text");
+            if (cEl) cEl.textContent = `${st.cache.count} archivos (${st.cache.size_mb} MB)`;
+        }
+
+        // Update animated progress bar preview if connected or active
+        if (st.fixed_start && st.fixed_end && st.fixed_end > st.fixed_start) {
+            const now = Date.now() / 1000;
+            const total = st.fixed_end - st.fixed_start;
+            const elapsed = Math.max(0, Math.min(total, now - st.fixed_start));
+            const pct = Math.round((elapsed / total) * 100);
+            const fill = document.getElementById("prev_progress_fill");
+            if (fill) fill.style.width = `${pct}%`;
+            const curEl = document.getElementById("prev_prog_cur");
+            if (curEl) {
+                const em = String(Math.floor(elapsed / 60)).padStart(2, "0");
+                const es = String(Math.floor(elapsed % 60)).padStart(2, "0");
+                curEl.textContent = `${em}:${es}`;
+            }
+        }
+    }).catch(() => {});
+}
+
+function openSettingsModal() {
+    pollStatusOnce();
+    document.getElementById("settings_modal").classList.remove("hidden");
+}
+function closeSettingsModal() {
+    document.getElementById("settings_modal").classList.add("hidden");
+    saveConfig();
+}
+function hideWindow() { window.pywebview?.api?.hide_to_tray(); }
+
 function updateInfoLabel() {
-    const val = document.getElementById('rotate_interval').value || 10;
-    document.getElementById('info_rot_status').innerText = `Every ${val}s`;
+    const val = document.getElementById("rotate_interval").value || 10;
+    document.getElementById("info_rot_status").textContent = `Cada ${val}s`;
 }
 
 function toggleStartup() {
     isStartupEnabled = !isStartupEnabled;
-    const btn = document.getElementById('btn_startup');
-    btn.innerText = isStartupEnabled ? 'ON' : 'OFF';
-    btn.className = isStartupEnabled ? 'text-[11px] px-2.5 py-0.5 rounded bg-[var(--accent)] text-white font-medium' : 'text-[11px] px-2.5 py-0.5 rounded bg-white/10 border border-white/10';
-    window.pywebview.api.set_startup(isStartupEnabled);
+    const btn = document.getElementById("btn_startup");
+    btn.textContent = isStartupEnabled ? "ON" : "OFF";
+    btn.className = isStartupEnabled ? "btn btn-primary btn-sm" : "btn btn-sm";
+    window.pywebview?.api?.set_startup(isStartupEnabled);
+    triggerSave();
 }
 
 function clearAppCache() {
-    window.pywebview.api.clear_cache().then(res => showToast(res.msg, res.ok ? 'success' : 'error'));
+    window.pywebview?.api?.clear_cache().then((res) => {
+        showToast(res.msg, res.ok ? "success" : "error");
+        pollStatusOnce();
+    });
 }
 
 function verifyDiscordName() {
-    const token = document.getElementById('bot_token').value.trim();
-    if (!token) return showToast("Enter Bot Token", "error");
-    window.pywebview.api.verify_app_name(token).then(res => {
+    const token = document.getElementById("bot_token").value.trim();
+    if (!token) return showToast("Introduce el Bot Token", "error");
+    window.pywebview.api.verify_app_name(token).then((res) => {
         if (res.ok) {
-            document.getElementById('app_name').value = res.name;
+            document.getElementById("app_name").value = res.name;
             updateUI();
-            showToast(`Synced: ${res.name}`);
-        } else showToast(res.msg, 'error');
+            showToast(`Sincronizado: ${res.name}`, "success");
+        } else showToast(res.msg, "error");
     });
 }
 
 function updateDiscordName() {
-    const token = document.getElementById('bot_token').value;
-    const name = document.getElementById('app_name').value;
-    window.pywebview.api.change_app_name(token, name).then(res => showToast(res.msg, res.ok ? 'success' : 'error'));
+    const token = document.getElementById("bot_token").value.trim();
+    const name = document.getElementById("app_name").value.trim();
+    window.pywebview.api.change_app_name(token, name).then((res) => showToast(res.msg, res.ok ? "success" : "error"));
 }
 
-window.addEventListener('pywebviewready', () => {
-    window.pywebview.api.load_config().then(data => {
-        if (data) {
-            const map = ['client_id', 'bot_token', 'giphy_api_key', 'pixabay_api_key', 'imgur_client_id', 'app_name', 'details', 'large_text', 'small_text', 'rotate_interval', 'time_mode', 'custom_timestamp', 'b1_label', 'b1_url', 'b2_label', 'b2_url'];
-            map.forEach(id => { if (data[id] !== undefined) document.getElementById(id).value = data[id]; });
-
-            if (data.theme) {
-                setAppTheme(data.theme);
+window.addEventListener("pywebviewready", () => {
+    setupDragDropAndPaste();
+    window.pywebview.api.load_config().then((data) => {
+        if (!data) return;
+        const textFields = [
+            "client_id", "bot_token", "giphy_api_key", "pixabay_api_key",
+            "supabase_url", "supabase_bucket", "supabase_key", "discord_webhook_url",
+            "imgbb_api_key", "imgur_client_id", "upload_provider",
+            "app_name", "activity_name", "details", "details_url", "state_url",
+            "large_text", "large_url", "small_text", "small_url",
+            "party_current", "party_max", "rotate_interval", "time_mode",
+            "custom_timestamp", "b1_label", "b1_url", "b2_label", "b2_url",
+            "activity_type", "status_display_type"
+        ];
+        textFields.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el && data[id] !== undefined && data[id] !== null) {
+                el.value = String(data[id]);
             }
+        });
 
-            if (data.search_engine) {
-                currentSearchEngine = data.search_engine;
-                document.getElementById('search_engine_select').value = data.search_engine;
-                document.getElementById('quick_engine_select').value = data.search_engine;
-            }
+        setAppTheme(data.theme || "dark");
+        currentSearchEngine = data.search_engine || "giphy";
+        document.getElementById("search_engine_select").value = currentSearchEngine;
+        document.getElementById("quick_engine_select").value = currentSearchEngine;
 
-            if (data.language) {
-                currentLanguage = data.language;
-                document.getElementById('language_select').value = data.language;
-            }
-            if (data.custom_translation) {
-                customLanguageData = data.custom_translation;
-            }
-            applyTranslations();
-
-            if (data.enable_spotlight !== undefined) document.getElementById('enable_spotlight').checked = data.enable_spotlight;
-            if (data.enable_animations !== undefined) document.getElementById('enable_animations').checked = data.enable_animations;
-            applyVisualPreferences();
-
-            if (data.state_tags) stateTags = data.state_tags;
-            if (data.image_library) imageLibrary = data.image_library;
-            if (data.favorites) favoritesList = data.favorites;
-            if (data.img_rot_switch !== undefined) document.getElementById('img_rot_switch').checked = data.img_rot_switch;
-
-            isStartupEnabled = data.startup || false;
-            const btn = document.getElementById('btn_startup');
-            btn.innerText = isStartupEnabled ? 'ON' : 'OFF';
-            btn.className = isStartupEnabled ? 'text-[11px] px-2.5 py-0.5 rounded bg-[var(--accent)] text-white font-medium' : 'text-[11px] px-2.5 py-0.5 rounded bg-white/10 border border-white/10';
-
-            largeSlots = (data.large_img || '').split(',').map(s => s.trim()).filter(Boolean);
-            smallSlots = (data.small_img || '').split(',').map(s => s.trim()).filter(Boolean);
-
-            renderSlots('large');
-            renderSlots('small');
-            renderTags();
-            toggleTimeInputs();
-            updateUI();
-            updateInfoLabel();
-            switchMediaTab('picker');
-            initInfiniteScrollObserver();
-
-            // Carga inicial automática de Nekos.best al arrancar
-            if (currentSearchEngine === 'nekos') {
-                executeSearch('neko', true);
-            }
+        if (data.language) {
+            currentLanguage = data.language;
+            document.getElementById("language_select").value = data.language;
         }
+        if (data.custom_translation) customLanguageData = data.custom_translation;
+        applyTranslations();
+
+        document.getElementById("enable_animations").checked = data.enable_animations !== false;
+        document.getElementById("auto_connect").checked = Boolean(data.auto_connect);
+        document.getElementById("auto_reconnect").checked = data.auto_reconnect !== false;
+        document.getElementById("img_rot_switch").checked = data.img_rot_switch !== false;
+        applyVisualPreferences();
+
+        stateTags = Array.isArray(data.state_tags) ? data.state_tags : [];
+        imageLibrary = Array.isArray(data.image_library) ? data.image_library : [];
+        favoritesList = Array.isArray(data.favorites) ? data.favorites : [];
+        presetsList = Array.isArray(data.presets) ? data.presets : [];
+
+        isStartupEnabled = Boolean(data.startup);
+        const stBtn = document.getElementById("btn_startup");
+        stBtn.textContent = isStartupEnabled ? "ON" : "OFF";
+        stBtn.className = isStartupEnabled ? "btn btn-primary btn-sm" : "btn btn-sm";
+
+        largeSlots = String(data.large_img || "").split(",").map((s) => s.trim()).filter(Boolean);
+        smallSlots = String(data.small_img || "").split(",").map((s) => s.trim()).filter(Boolean);
+
+        renderPresets();
+        renderTags();
+        renderSlots("large");
+        renderSlots("small");
+        toggleTimeInputs();
+        updateUI();
+        updateInfoLabel();
+        switchMediaTab("picker");
+
+        executeSearch(document.getElementById("gif_search_input").value.trim(), true);
+        pollStatusOnce();
+        clearInterval(statusPollTimer);
+        statusPollTimer = setInterval(pollStatusOnce, 2500);
     });
 });
