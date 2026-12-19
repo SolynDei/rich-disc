@@ -83,7 +83,7 @@ def search_media_service(
             if clean_q == "nekos":
                 clean_q = "neko"
             category = clean_q if clean_q in NEKOS_CATEGORIES else "neko"
-            url = f"https://nekos.best/api/v2/{category}?amount=16"
+            url = f"https://nekos.best/api/v2/{category}?amount=12"
             r = requests.get(url, headers=HEADERS, timeout=8)
             if r.status_code == 200:
                 results = r.json().get("results", [])

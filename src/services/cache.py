@@ -38,6 +38,43 @@ def _cache_url_worker(url: str):
         pass
 
 
+THUMB_DIR = os.path.join(CACHE_DIR, "thumbs")
+os.makedirs(THUMB_DIR, exist_ok=True)
+_MAX_THUMB_SRC = 15 * 1024 * 1024
+
+
+def make_thumbnail(url: str, size: int = 260) -> dict:
+    """Returns a tiny static JPEG (first frame) as data URL, cached on disk.
+    Avoids WebView2 decoding dozens of multi-MB animated GIFs at once."""
+    import base64
+    import io
+    if not url or not str(url).startswith(("http://", "https://")):
+        return {"ok": False}
+    fp = os.path.join(THUMB_DIR, hashlib.md5(url.encode("utf-8")).hexdigest() + ".jpg")
+    try:
+        if not os.path.exists(fp):
+            from PIL import Image
+            r = requests.get(url, headers={"User-Agent": "RichDisc/3.0"}, timeout=12, stream=True)
+            if r.status_code != 200:
+                return {"ok": False}
+            buf = bytearray()
+            for chunk in r.iter_content(65536):
+                buf.extend(chunk)
+                if len(buf) > _MAX_THUMB_SRC:
+                    return {"ok": False}
+            with Image.open(io.BytesIO(bytes(buf))) as im:
+                im.seek(0)
+                frame = im.convert("RGBA")
+                frame.thumbnail((size, size))
+                bg = Image.new("RGB", frame.size, (11, 13, 20))
+                bg.paste(frame, mask=frame.split()[3])
+                bg.save(fp, "JPEG", quality=72, optimize=True)
+        with open(fp, "rb") as f:
+            return {"ok": True, "data": "data:image/jpeg;base64," + base64.b64encode(f.read()).decode("ascii")}
+    except Exception:
+        return {"ok": False}
+
+
 def get_cache_stats() -> dict:
     total_bytes = 0
     count = 0
@@ -62,11 +99,14 @@ def get_cache_stats() -> dict:
 def clear_cache_dir():
     try:
         count = 0
-        for f in os.listdir(CACHE_DIR):
-            path = os.path.join(CACHE_DIR, f)
-            if os.path.isfile(path):
-                os.remove(path)
-                count += 1
+        for root_dir in (CACHE_DIR, THUMB_DIR):
+            if not os.path.isdir(root_dir):
+                continue
+            for f in os.listdir(root_dir):
+                path = os.path.join(root_dir, f)
+                if os.path.isfile(path):
+                    os.remove(path)
+                    count += 1
         return {"ok": True, "msg": f"Caché liberada ({count} archivos eliminados)."}
     except Exception as exc:
         return {"ok": False, "msg": f"Error al vaciar caché local: {exc}"}

@@ -24,7 +24,7 @@ from src.config import (
 from src.core.discord_rpc import RPCController
 from src.core.startup import set_windows_startup
 from src.core.tray import TrayManager
-from src.services.cache import cache_single_url, clear_cache_dir, get_cache_stats
+from src.services.cache import cache_single_url, clear_cache_dir, get_cache_stats, make_thumbnail
 from src.services.discord_api import update_discord_application_name, verify_discord_application
 from src.services.media_search import search_media_service
 from src.services.uploader import upload_image_b64, upload_image_bytes
@@ -110,6 +110,9 @@ class BackendAPI:
 
     def clear_cache(self):
         return clear_cache_dir()
+
+    def get_thumb(self, url):
+        return make_thumbnail(url)
 
     def search_media(self, query, offset=0, engine=None):
         with self._config_lock:

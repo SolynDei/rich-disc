@@ -371,10 +371,30 @@ function createMediaCard(item, opts = {}) {
     thumb.onclick = () => applyQuickImage("large", url, true);
 
     const img = document.createElement("img");
-    // Use static still in grid to cut WebView2 GPU/CPU decoding; animate on hover!
-    img.src = still;
     img.loading = "lazy";
     img.alt = "";
+    const isGifUrl = /\.gif(\?|#|$)/i.test(still);
+    let staticSrc = still;
+
+    if (isGifUrl && window.pywebview?.api?.get_thumb) {
+        // Never dump raw multi-MB animated GIFs straight into WebView2 grid (prevents 1+ GB RAM spike!)
+        img.src = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+        window.pywebview.api.get_thumb(url).then((res) => {
+            if (res && res.ok && res.data) {
+                staticSrc = res.data;
+                if (!thumb.matches(":hover")) img.src = staticSrc;
+            } else if (opts.isExplore) {
+                card.remove();
+            } else {
+                img.src = still;
+            }
+        }).catch(() => {
+            if (!opts.isExplore) img.src = still;
+        });
+    } else {
+        img.src = still;
+    }
+
     img.onerror = () => {
         if (img.dataset.triedFull !== "1" && img.src !== url) {
             img.dataset.triedFull = "1";
@@ -383,9 +403,9 @@ function createMediaCard(item, opts = {}) {
             card.remove();
         }
     };
-    if (still !== preview) {
+    if (isGifUrl || still !== preview) {
         thumb.addEventListener("mouseenter", () => { img.src = preview; });
-        thumb.addEventListener("mouseleave", () => { img.src = still; });
+        thumb.addEventListener("mouseleave", () => { img.src = staticSrc; });
     }
     thumb.appendChild(img);
 
