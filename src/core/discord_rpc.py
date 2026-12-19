@@ -1,7 +1,12 @@
+import json
+import os
+import struct
+import sys
 import threading
 import time
 from pypresence import ActivityType, Presence, StatusDisplayType
-from src.core.discord_detect import detect_discord_processes
+from pypresence.payloads import Payload
+from src.core.discord_detect import detect_discord_processes, find_discord_ipc_pipes
 
 ACTIVITY_TYPE_MAP = {
     0: ActivityType.PLAYING,
@@ -37,6 +42,118 @@ def _split_csv(val: str) -> list[str]:
     return [x.strip() for x in str(val).split(",") if x.strip()]
 
 
+class DirectDiscordIPC:
+    """Direct duplex named-pipe RPC client for Windows.
+    Bypasses pypresence's broken Windows os.path.exists/read-only open() check so
+    Rust/alternative clients like Gravecord, Phoenix, Dorion, Vesktop, and Official
+    Discord all connect cleanly over \\\\.\\pipe\\discord-ipc-N.
+    """
+
+    def __init__(self, client_id: str, pipe_path: str | None = None):
+        self.client_id = str(client_id).strip()
+        self.pipe_path = pipe_path
+        self._fp = None
+        self._io_lock = threading.Lock()
+        self.user: dict = {}
+
+    def _send_frame(self, op: int, payload: dict):
+        data = json.dumps(payload, separators=(",", ":")).encode("utf-8")
+        frame = struct.pack("<II", op, len(data)) + data
+        self._fp.write(frame)
+        self._fp.flush()
+
+    def _read_exact(self, n: int) -> bytes:
+        buf = bytearray()
+        while len(buf) < n:
+            chunk = self._fp.read(n - len(buf))
+            if not chunk:
+                raise BrokenPipeError("Discord IPC pipe closed")
+            buf.extend(chunk)
+        return bytes(buf)
+
+    def _recv_frame(self) -> tuple[int, dict]:
+        header = self._read_exact(8)
+        op, length = struct.unpack("<II", header)
+        if length <= 0 or length > 10 * 1024 * 1024:
+            raise OSError(f"Invalid IPC frame length: {length}")
+        body = self._read_exact(length)
+        return op, json.loads(body.decode("utf-8"))
+
+    def connect(self):
+        candidates = [self.pipe_path] if self.pipe_path else find_discord_ipc_pipes()
+        if not candidates:
+            raise FileNotFoundError("No active discord-ipc-N pipe found")
+
+        last_err = None
+        for path in candidates:
+            fp = None
+            try:
+                fp = open(path, "r+b", buffering=0)
+                self._fp = fp
+                self.pipe_path = path
+                with self._io_lock:
+                    self._send_frame(0, {"v": 1, "client_id": self.client_id})
+                    _op, resp = self._recv_frame()
+                if "code" in resp and resp.get("cmd") != "DISPATCH":
+                    raise RuntimeError(resp.get("message") or f"Discord IPC error {resp['code']}")
+                if resp.get("evt") == "ERROR":
+                    err_data = resp.get("data") or {}
+                    raise RuntimeError(err_data.get("message") or "Discord IPC handshake error")
+                self.user = (resp.get("data") or {}).get("user") or {}
+                return resp
+            except Exception as exc:
+                last_err = exc
+                if fp:
+                    try:
+                        fp.close()
+                    except Exception:
+                        pass
+                self._fp = None
+        raise last_err or ConnectionError("Could not connect to Discord IPC")
+
+    def update(self, **kwargs):
+        if not self._fp:
+            raise BrokenPipeError("IPC not connected")
+        act_type = kwargs.pop("activity_type", None)
+        sdt = kwargs.pop("status_display_type", None)
+        payload = Payload.set_activity(
+            pid=kwargs.pop("pid", os.getpid()),
+            activity_type=act_type.value if hasattr(act_type, "value") else act_type,
+            status_display_type=sdt.value if hasattr(sdt, "value") else sdt,
+            activity=True,
+            **kwargs,
+        )
+        raw = payload.data if isinstance(payload, Payload) else payload
+        with self._io_lock:
+            self._send_frame(1, raw)
+            _op, resp = self._recv_frame()
+        if resp.get("evt") == "ERROR":
+            err_data = resp.get("data") or {}
+            raise RuntimeError(err_data.get("message") or "Discord IPC SET_ACTIVITY error")
+        return resp
+
+    def clear(self):
+        if not self._fp:
+            return
+        payload = Payload.set_activity(pid=os.getpid(), activity=False)
+        raw = payload.data if isinstance(payload, Payload) else payload
+        with self._io_lock:
+            self._send_frame(1, raw)
+            try:
+                self._recv_frame()
+            except Exception:
+                pass
+
+    def close(self):
+        fp = self._fp
+        self._fp = None
+        if fp:
+            try:
+                fp.close()
+            except Exception:
+                pass
+
+
 class RPCController:
     def __init__(self, checkpoint_callback=None):
         self._rpc = None
@@ -44,6 +161,7 @@ class RPCController:
         self._state = "disconnected"  # disconnected | waiting_discord | connecting | connected | error
         self._last_error = ""
         self._connected = False
+        self._connected_client = ""
         self._want_active = False
         self._config_data = {}
         self._rotator_thread = None
@@ -127,9 +245,9 @@ class RPCController:
                     return {"msg": "Esperando a Discord (se conectará solo al abrirlo).", "ok": True, "waiting": True}
                 self._state = "error"
                 self._last_error = "Discord no está abierto."
-                return {"msg": "No se detectó Discord abierto en este equipo.", "ok": False}
+                return {"msg": "No se detectó ningún cliente Discord/IPC abierto.", "ok": False}
 
-            ok, err_msg = self._connect_ipc(client_id)
+            ok, err_msg = self._connect_ipc(client_id, det.get("primary", ""))
             if not ok:
                 if self._config_data.get("auto_reconnect", True):
                     self._state = "waiting_discord"
@@ -146,7 +264,7 @@ class RPCController:
             except Exception as exc:
                 return {"msg": f"Conectado, pero error al actualizar: {exc}", "ok": False}
 
-            return {"msg": "CONECTADO", "ok": True, "client": det["primary"]}
+            return {"msg": "CONECTADO", "ok": True, "client": self._connected_client or det["primary"]}
 
     def update_live(self, data: dict):
         """Updates active Rich Presence immediately without dropping the IPC pipe."""
@@ -163,18 +281,54 @@ class RPCController:
                 return {"ok": True, "msg": "Estado actualizado al instante."}
             return {"ok": False, "msg": "Aún no está conectado."}
 
-    def _connect_ipc(self, client_id: str):
+    def _connect_ipc(self, client_id: str, client_label: str = ""):
         self._state = "connecting"
-        try:
-            if self._rpc:
+        if self._rpc:
+            try:
+                self._rpc.close()
+            except Exception:
+                pass
+            self._rpc = None
+
+        # On Windows use DirectDiscordIPC first so Rust clients (Gravecord, Phoenix, etc.)
+        # and duplex pipes work reliably without pypresence's os.path.exists() bug.
+        if sys.platform == "win32":
+            try:
+                direct = DirectDiscordIPC(client_id)
+                direct.connect()
+                self._rpc = direct
+                self._connected = True
+                self._connected_client = client_label or "Discord IPC"
+                self._state = "connected"
+                self._last_error = ""
+                if self._connected_at is None:
+                    self._connected_at = int(time.time())
+                return True, ""
+            except Exception as direct_exc:
+                # Fallback to pypresence in case a custom client requires its transport
                 try:
-                    self._rpc.close()
+                    rpc = Presence(client_id)
+                    rpc.connect()
+                    self._rpc = rpc
+                    self._connected = True
+                    self._connected_client = client_label or "Discord"
+                    self._state = "connected"
+                    self._last_error = ""
+                    if self._connected_at is None:
+                        self._connected_at = int(time.time())
+                    return True, ""
                 except Exception:
-                    pass
+                    self._rpc = None
+                    self._connected = False
+                    self._connected_client = ""
+                    return False, f"No se pudo enlazar IPC ({direct_exc.__class__.__name__}: {direct_exc})."
+
+        try:
             rpc = Presence(client_id)
             rpc.connect()
             self._rpc = rpc
             self._connected = True
+            self._connected_client = client_label or "Discord"
             self._state = "connected"
             self._last_error = ""
             if self._connected_at is None:
@@ -183,6 +337,7 @@ class RPCController:
         except Exception as exc:
             self._rpc = None
             self._connected = False
+            self._connected_client = ""
             return False, f"No se pudo enlazar IPC con Discord ({exc.__class__.__name__})."
 
     def _ensure_worker(self):
@@ -212,8 +367,8 @@ class RPCController:
                 if not auto_rec or not client_id:
                     break
                 det = detect_discord_processes()
-                if det["running"]:
-                    ok, err = self._connect_ipc(client_id)
+                if det["running"] and det.get("ipc_ready", True):
+                    ok, err = self._connect_ipc(client_id, det.get("primary", ""))
                     if ok:
                         try:
                             self.update_presence(data, self._current_tag_index)
@@ -224,7 +379,7 @@ class RPCController:
                         self._last_error = err
                 else:
                     self._state = "waiting_discord"
-                    self._last_error = "Esperando a Discord..."
+                    self._last_error = "Esperando pipe IPC..."
 
                 if self._stop_event.wait(timeout=3.5):
                     break
@@ -236,7 +391,6 @@ class RPCController:
                 interval = 10
             interval = max(5, interval)
 
-            # Auto-loop progress bar if enabled
             if data.get("time_mode") == "progress_bar" and self._fixed_end_time:
                 now_ep = int(time.time())
                 if now_ep >= self._fixed_end_time:
@@ -255,18 +409,15 @@ class RPCController:
                 checkpoint_timer = 0
 
             self._wake_event.clear()
-            # Wait up to interval, waking early on live update or stop
             waited = self._wake_event.wait(timeout=interval)
             if self._stop_event.is_set():
                 break
             if waited:
-                # Re-sync index increment back so live edit keeps current slot cleanly
                 self._current_tag_index = max(0, self._current_tag_index - 1)
 
     def build_payload_kwargs(self, data: dict, current_tag_index: int = 0) -> dict:
         kwargs = {}
 
-        # Modern Discord Activity Type (Playing / Listening / Watching / Competing)
         raw_act = data.get("activity_type", 0)
         try:
             act_key = int(raw_act)
@@ -276,7 +427,6 @@ class RPCController:
         if act_enum is not None:
             kwargs["activity_type"] = act_enum
 
-        # Status Display Type (what shows in the Friends/Member list: Name / State / Details)
         raw_sdt = data.get("status_display_type", 0)
         try:
             sdt_key = int(raw_sdt)
@@ -329,7 +479,6 @@ class RPCController:
         if sm_url and si_list:
             kwargs["small_url"] = sm_url
 
-        # Optional Party Size counter (e.g. (1 of 4))
         try:
             p_cur = int(data.get("party_current") or 0)
             p_max = int(data.get("party_max") or 0)
@@ -370,6 +519,11 @@ class RPCController:
                 self._rpc.update(**kwargs)
             except Exception as exc:
                 self._connected = False
+                self._connected_client = ""
+                try:
+                    self._rpc.close()
+                except Exception:
+                    pass
                 self._rpc = None
                 self._state = "waiting_discord" if data.get("auto_reconnect", True) else "error"
                 self._last_error = f"Conexión perdida con Discord ({exc.__class__.__name__})"
@@ -380,10 +534,13 @@ class RPCController:
             return {
                 "state": self._state,
                 "connected": self._connected,
+                "connected_client": self._connected_client,
                 "want_active": self._want_active,
                 "discord_running": det["running"],
                 "discord_clients": det["clients"],
                 "discord_client": det["primary"],
+                "ipc_pipes": det.get("ipc_pipes", []),
+                "ipc_ready": det.get("ipc_ready", False),
                 "last_error": self._last_error,
                 "uptime_sec": int(time.time() - self._connected_at) if (self._connected and self._connected_at) else 0,
                 "active_slot": self._last_sent_summary,
@@ -395,6 +552,7 @@ class RPCController:
         with self._lock:
             self._want_active = False
             self._connected = False
+            self._connected_client = ""
             self._state = "disconnected"
             self._last_error = ""
             self._connected_at = None

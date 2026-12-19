@@ -1,22 +1,87 @@
-"""Fast, dependency-free Windows Discord client detection & single-instance guard."""
+"""Fast, dependency-free Windows Discord & Rust-client detection (process + IPC pipes)."""
 import ctypes
 from ctypes import wintypes
+import os
+import re
 import sys
 
 DISCORD_PROCESS_NAMES = {
+    # Official Discord clients (Electron & Rust Project Phoenix)
     "discord.exe": "Discord",
     "discordptb.exe": "Discord PTB",
     "discordcanary.exe": "Discord Canary",
+    "discorddevelopment.exe": "Discord Dev",
+    "phoenix.exe": "Phoenix",
+    "discordphoenix.exe": "Discord Phoenix",
+    # Native Rust & alternative clients
+    "gravecord.exe": "Gravecord",
+    "dorion.exe": "Dorion",
+    "ripcord.exe": "Ripcord",
+    "dissent.exe": "Dissent",
+    # Electron / modded clients
     "vesktop.exe": "Vesktop",
     "vencorddesktop.exe": "Vencord",
+    "equibop.exe": "Equibop",
     "legcord.exe": "Legcord",
+    "armcord.exe": "ArmCord",
+    "goofcord.exe": "GoofCord",
+    "webcord.exe": "WebCord",
 }
 
+_IPC_PIPE_RE = re.compile(r"^discord-ipc-(\d+)$", re.IGNORECASE)
 
-def detect_discord_processes() -> dict:
-    """Inspect active processes via Win32 Toolhelp32Snapshot without spawning console windows."""
+
+def find_discord_ipc_pipes() -> list[str]:
+    """List active Discord IPC named pipes (works for Electron, Rust, Gravecord, Phoenix, etc.)."""
+    pipes: list[tuple[int, str]] = []
+    if sys.platform == "win32":
+        try:
+            for name in os.listdir(r"\\.\pipe"):
+                m = _IPC_PIPE_RE.match(name)
+                if m:
+                    pipes.append((int(m.group(1)), rf"\\.\pipe\{name}"))
+        except OSError:
+            pass
+    else:
+        import tempfile
+
+        base_dirs = [
+            os.environ.get("XDG_RUNTIME_DIR") or "",
+            f"/run/user/{os.getuid()}" if hasattr(os, "getuid") else "",
+            tempfile.gettempdir(),
+        ]
+        subpaths = [
+            ".",
+            "snap.discord",
+            "app/com.discordapp.Discord",
+            "app/com.discordapp.DiscordCanary",
+        ]
+        seen = set()
+        for base in base_dirs:
+            if not base:
+                continue
+            for sub in subpaths:
+                folder = os.path.join(base, sub)
+                if not os.path.isdir(folder):
+                    continue
+                try:
+                    for name in os.listdir(folder):
+                        m = _IPC_PIPE_RE.match(name)
+                        if m:
+                            fp = os.path.join(folder, name)
+                            if fp not in seen:
+                                seen.add(fp)
+                                pipes.append((int(m.group(1)), fp))
+                except OSError:
+                    pass
+
+    pipes.sort(key=lambda item: item[0])
+    return [path for _, path in pipes]
+
+
+def _scan_windows_processes() -> list[str]:
     if sys.platform != "win32":
-        return {"running": True, "clients": ["Discord"], "primary": "Discord"}
+        return []
 
     TH32CS_SNAPPROCESS = 0x00000002
     INVALID_HANDLE_VALUE = ctypes.c_void_p(-1).value
@@ -38,10 +103,10 @@ def detect_discord_processes() -> dict:
     kernel32 = ctypes.windll.kernel32
     snap = kernel32.CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0)
     if snap == INVALID_HANDLE_VALUE:
-        return {"running": False, "clients": [], "primary": ""}
+        return []
 
-    found = []
-    seen = set()
+    found: list[str] = []
+    seen: set[str] = set()
     try:
         entry = PROCESSENTRY32W()
         entry.dwSize = ctypes.sizeof(PROCESSENTRY32W)
@@ -56,11 +121,27 @@ def detect_discord_processes() -> dict:
         pass
     finally:
         kernel32.CloseHandle(snap)
+    return found
 
+
+def detect_discord_processes() -> dict:
+    """Detect Discord clients via both known process names AND active discord-ipc-N pipes.
+    This automatically supports future Rust/custom clients like Phoenix or Gravecord.
+    """
+    pipes = find_discord_ipc_pipes()
+    found = _scan_windows_processes()
+
+    if not found and pipes:
+        # Unknown/future client that exposes a standard Discord IPC socket!
+        found.append("Discord IPC")
+
+    running = len(found) > 0 or len(pipes) > 0
     return {
-        "running": len(found) > 0,
+        "running": running,
         "clients": found,
         "primary": found[0] if found else "",
+        "ipc_pipes": pipes,
+        "ipc_ready": len(pipes) > 0,
     }
 
 

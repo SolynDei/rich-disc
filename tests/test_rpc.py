@@ -16,7 +16,10 @@ class RichDiscTests(unittest.TestCase):
         res = detect_discord_processes()
         self.assertIn("running", res)
         self.assertIn("clients", res)
+        self.assertIn("ipc_pipes", res)
+        self.assertIn("ipc_ready", res)
         self.assertIsInstance(res["clients"], list)
+        self.assertIsInstance(res["ipc_pipes"], list)
 
     def test_modern_rpc_payload_fields(self):
         ctrl = RPCController()
