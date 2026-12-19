@@ -356,6 +356,7 @@ function executeSearch(query, isNewSearch = false) {
 // --- UNIFIED 1-CLICK MEDIA CARDS ---
 function createMediaCard(item, opts = {}) {
     const url = typeof item === "string" ? item : item.url;
+    const still = typeof item === "string" ? item : (item.still || item.preview || item.url);
     const preview = typeof item === "string" ? item : (item.preview || item.still || item.url);
     const isFav = favoritesList.includes(url);
     const isLarge = largeSlots[0] === url;
@@ -370,7 +371,8 @@ function createMediaCard(item, opts = {}) {
     thumb.onclick = () => applyQuickImage("large", url, true);
 
     const img = document.createElement("img");
-    img.src = preview;
+    // Use static still in grid to cut WebView2 GPU/CPU decoding; animate on hover!
+    img.src = still;
     img.loading = "lazy";
     img.alt = "";
     img.onerror = () => {
@@ -381,6 +383,10 @@ function createMediaCard(item, opts = {}) {
             card.remove();
         }
     };
+    if (still !== preview) {
+        thumb.addEventListener("mouseenter", () => { img.src = preview; });
+        thumb.addEventListener("mouseleave", () => { img.src = still; });
+    }
     thumb.appendChild(img);
 
     if (isLarge || isSmall) {

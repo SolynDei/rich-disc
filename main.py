@@ -2,6 +2,7 @@ import os
 import signal
 import sys
 import threading
+import time
 import webview
 
 from src.api import BackendAPI
@@ -9,10 +10,15 @@ from src.config import APP_NAME, ICON_ICO_PATH, get_resource_path
 from src.core.discord_detect import SingleInstanceGuard
 
 _instance_guard = None
+_ui_event = threading.Event()
+_ui_action = "window"  # "window" | "tray" | "exit"
 
 
 def clean_exit():
     """Libera recursos, detiene RPC/Tray y cierra procesos limpiamente."""
+    global _ui_action
+    _ui_action = "exit"
+    _ui_event.set()
     try:
         if "api" in globals():
             api.rpc.stop()
@@ -58,16 +64,9 @@ def _install_signal_handlers():
         signal.signal(signal.SIGBREAK, lambda s, f: clean_exit())
 
 
-if __name__ == "__main__":
-    _instance_guard = SingleInstanceGuard()
-    if _instance_guard.already_running:
-        _instance_guard.focus_existing_window(APP_NAME)
-        sys.exit(0)
-
-    _install_signal_handlers()
-    is_startup_launch = "--startup" in sys.argv
-    api = BackendAPI()
-
+def _launch_window(api: BackendAPI):
+    """Creates a WebView2 window and destroys it completely when sent to tray to free ~130 MB RAM."""
+    global _ui_action
     html_path = get_resource_path("src", "ui", "index.html")
     window = webview.create_window(
         APP_NAME,
@@ -78,30 +77,91 @@ if __name__ == "__main__":
         min_size=(980, 660),
         resizable=True,
         background_color="#08090d",
-        hidden=is_startup_launch,
     )
-
     api.bind_window(window)
-    api.set_window_handlers(
-        hide_fn=window.hide,
-        show_fn=window.show,
-        destroy_fn=window.destroy,
-    )
+
+    def _to_tray():
+        global _ui_action
+        _ui_action = "tray"
+        try:
+            window.destroy()
+        except Exception:
+            pass
+        st = api.rpc.get_status()
+        title = "RICH DISC — Conectado" if st.get("connected") else "RICH DISC — En espera"
+        api.tray.show_tray(title)
+
+    def _to_show():
+        global _ui_action
+        _ui_action = "window"
+        _ui_event.set()
+
+    def _to_exit():
+        global _ui_action
+        _ui_action = "exit"
+        _ui_event.set()
+        try:
+            window.destroy()
+        except Exception:
+            pass
+
+    api.set_window_handlers(hide_fn=_to_tray, show_fn=_to_show, destroy_fn=_to_exit)
 
     def on_closing():
-        api.hide_to_tray()
-        return False
+        global _ui_action
+        if _ui_action == "exit":
+            return True
+        _ui_action = "tray"
+        st = api.rpc.get_status()
+        title = "RICH DISC — Conectado" if st.get("connected") else "RICH DISC — En espera"
+        api.tray.show_tray(title)
+        return True  # Destroy window & release WebView2 RAM!
 
     window.events.closing += on_closing
+    icon_arg = ICON_ICO_PATH if os.path.exists(ICON_ICO_PATH) else None
+    webview.start(icon=icon_arg)
+    api.bind_window(None)
+    import gc
+    gc.collect()
 
-    if is_startup_launch:
-        threading.Timer(0.4, api.hide_to_tray).start()
 
-    # Auto-connect Rich Presence if enabled in settings
-    threading.Timer(0.8, api.maybe_auto_connect).start()
+if __name__ == "__main__":
+    _instance_guard = SingleInstanceGuard()
+    if _instance_guard.already_running:
+        _instance_guard.focus_existing_window(APP_NAME)
+        sys.exit(0)
+
+    _install_signal_handlers()
+    is_startup_launch = "--startup" in sys.argv
+    api = BackendAPI()
+
+    # Auto-connect Rich Presence in background if enabled in settings
+    threading.Timer(0.6, api.maybe_auto_connect).start()
+
+    def _startup_show():
+        global _ui_action
+        _ui_action = "window"
+        _ui_event.set()
 
     try:
-        icon_arg = ICON_ICO_PATH if os.path.exists(ICON_ICO_PATH) else None
-        webview.start(icon=icon_arg)
+        if is_startup_launch:
+            _ui_action = "tray"
+            api.set_window_handlers(
+                hide_fn=lambda: None,
+                show_fn=_startup_show,
+                destroy_fn=clean_exit,
+            )
+            api.tray.show_tray("RICH DISC — En espera")
+        else:
+            _ui_action = "window"
+
+        while _ui_action != "exit":
+            if _ui_action == "window":
+                _ui_event.clear()
+                _launch_window(api)
+                if _ui_action == "exit":
+                    break
+            else:
+                _ui_event.wait(timeout=0.5)
     finally:
         clean_exit()
